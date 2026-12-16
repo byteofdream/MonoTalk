@@ -986,13 +986,10 @@ function initScrollTop() {
 
 // Уведомления: пометить прочитанными при открытии
 function initNotifications() {
-    const bell = document.querySelector('.lang-switcher .lang-btn');
-    document.querySelectorAll('.lang-switcher').forEach(sw => {
-        const btn = sw.querySelector('.lang-btn');
-        if (!btn || !btn.title || btn.title !== 'Уведомления') return;
+    document.querySelectorAll('[data-notifications-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
             fetch(apiUrl('api/read_notifications.php'), { method: 'POST' }).catch(() => {});
-            sw.querySelector('.notif-badge')?.remove();
+            btn.querySelector('.notif-badge')?.remove();
         });
     });
 }
