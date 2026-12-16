@@ -6,7 +6,8 @@ require_once __DIR__ . '/lang.php';
 
 $currentLang = getLang();
 if (!isset($pageTitle)) $pageTitle = 'MonoTalk';
-$currentUrl = htmlspecialchars($_SERVER['REQUEST_URI'] ?? '/');
+$currentPath = $_SERVER['REQUEST_URI'] ?? '/';
+$currentUrl = sanitizeRedirect($currentPath, BASE_URL . 'index.php');
 $currentTheme = getTheme();
 $headerUser = isLoggedIn() ? getCurrentUser() : null;
 
@@ -49,6 +50,7 @@ if (($_COOKIE['opt_hide_images'] ?? '0') === '1') $bodyClasses[] = 'hide-images'
             <img src="<?= e(BASE_URL) ?>assets/icons/brand-white.svg" alt="" class="logo-mark logo-mark--dark">
             <span class="logo-text">
                 <span>MonoTalk</span>
+                <span class="logo-holiday">Happy New Year</span>
             </span>
         </a>
         <form class="nav-search" action="<?= e(BASE_URL) ?>search.php" method="get">
@@ -70,29 +72,33 @@ if (($_COOKIE['opt_hide_images'] ?? '0') === '1') $bodyClasses[] = 'hide-images'
                 <?= e(t('nav_settings')) ?>
             </a>
             <?php if ($headerUser && !empty($headerUser['verified'])): ?>
-                <a href="<?= e(BASE_URL) ?>admin.php">Админ</a>
+                <a href="<?= e(BASE_URL) ?>admin.php"><?= e(t('nav_admin')) ?></a>
             <?php endif; ?>
             <?php if ($headerUser): ?>
                 <?php $unreadNotifs = getUnreadNotificationsCount((int)$headerUser['id']); ?>
-                <div class="lang-switcher">
-                    <button class="lang-btn" title="Уведомления">🔔<?php if ($unreadNotifs > 0): ?><span class="notif-badge"><?= $unreadNotifs ?></span><?php endif; ?></button>
+                <div class="lang-switcher notif-switcher">
+                    <button class="lang-btn notif-toggle" type="button" data-notifications-toggle aria-haspopup="true" title="<?= e(t('notif_title')) ?>">🔔<?php if ($unreadNotifs > 0): ?><span class="notif-badge"><?= $unreadNotifs ?></span><?php endif; ?></button>
                     <div class="lang-dropdown notif-dropdown">
                         <?php $notifs = array_slice(array_reverse(getUserNotifications((int)$headerUser['id'])), 0, 10); ?>
                         <?php if (empty($notifs)): ?>
-                            <a>Нет уведомлений</a>
+                            <span class="notif-empty"><?= e(t('notif_empty')) ?></span>
                         <?php else: ?>
                             <?php foreach ($notifs as $n): ?>
-                                <a href="<?= e(BASE_URL . ($n['link'] ?? '')) ?>" class="<?= empty($n['read']) ? 'notif-unread' : '' ?>"><?= e($n['text']) ?></a>
+                                <?php
+                                $notifLink = trim((string)($n['link'] ?? ''));
+                                $notifHref = $notifLink !== '' ? BASE_URL . ltrim($notifLink, '/') : '#';
+                                ?>
+                                <a href="<?= e($notifHref) ?>" class="<?= empty($n['read']) ? 'notif-unread' : '' ?>"><?= e($n['text']) ?></a>
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </div>
                 </div>
             <?php endif; ?>
             <div class="lang-switcher">
-                <button class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Язык / Language">🌐 <?= $currentLang === 'en' ? 'EN' : 'RU' ?></button>
+                <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Язык / Language">🌐 <?= $currentLang === 'en' ? 'EN' : 'RU' ?></button>
                 <div class="lang-dropdown">
-                    <a href="<?= e(BASE_URL) ?>api/set_language.php?lang=ru&redirect=<?= urlencode($currentUrl) ?>"><?= e(t('lang_ru')) ?></a>
-                    <a href="<?= e(BASE_URL) ?>api/set_language.php?lang=en&redirect=<?= urlencode($currentUrl) ?>"><?= e(t('lang_en')) ?></a>
+                    <a href="<?= e(BASE_URL) ?>api/set_language.php?lang=ru&amp;redirect=<?= e(urlencode($currentUrl)) ?>"><?= e(t('lang_ru')) ?></a>
+                    <a href="<?= e(BASE_URL) ?>api/set_language.php?lang=en&amp;redirect=<?= e(urlencode($currentUrl)) ?>"><?= e(t('lang_en')) ?></a>
                 </div>
             </div>
             <?php if ($headerUser): ?>

@@ -41,3 +41,48 @@ function getTheme(): string {
     }
     return 'light';
 }
+
+/**
+ * Безопасный редирект только на локальный путь (защита от open redirect).
+ */
+function sanitizeRedirect(?string $url, string $fallback): string {
+    $url = trim((string)$url);
+    if ($url === '' || preg_match('/[\r\n\\\\]/', $url)) {
+        return $fallback;
+    }
+    // Только абсолютный путь от корня сайта, но не протокол-относительный //host
+    if ($url[0] !== '/' || (isset($url[1]) && $url[1] === '/')) {
+        return $fallback;
+    }
+    $parts = parse_url($url);
+    if ($parts === false || isset($parts['scheme']) || isset($parts['host'])) {
+        return $fallback;
+    }
+    return $url;
+}
+
+/**
+ * Входные данные запроса: JSON-тело (если валидно) или $_POST.
+ */
+function getRequestInput(): array {
+    $raw = file_get_contents('php://input');
+    if (is_string($raw) && $raw !== '') {
+        $decoded = json_decode($raw, true);
+        if (is_array($decoded)) {
+            return $decoded + $_POST;
+        }
+    }
+    return $_POST;
+}
+
+/**
+ * Валидное JSON-тело запроса или пустой массив.
+ */
+function getJsonBody(): array {
+    $raw = file_get_contents('php://input');
+    if (!is_string($raw) || $raw === '') {
+        return [];
+    }
+    $decoded = json_decode($raw, true);
+    return is_array($decoded) ? $decoded : [];
+}

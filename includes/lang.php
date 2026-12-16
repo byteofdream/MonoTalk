@@ -471,6 +471,198 @@ $translations['en']['profile_error_banner'] = 'Please provide a valid banner URL
 $translations['ru']['api_auth_required'] = 'Требуется авторизация';
 $translations['en']['api_auth_required'] = 'Authorization required';
 
+// Новогоднее оформление
+$translations['ru']['nav_admin'] = 'Админ';
+$translations['en']['nav_admin'] = 'Admin';
+
+$translations['ru']['notif_title'] = 'Уведомления';
+$translations['en']['notif_title'] = 'Notifications';
+
+$translations['ru']['notif_empty'] = 'Нет уведомлений';
+$translations['en']['notif_empty'] = 'No notifications';
+
+// Итоги года в профиле
+$translations['ru']['yr_title'] = 'Итоги года';
+$translations['en']['yr_title'] = 'Year in review';
+
+$translations['ru']['yr_title_own'] = 'Ваши итоги года';
+$translations['en']['yr_title_own'] = 'Your year in review';
+
+$translations['ru']['yr_subtitle'] = 'Активность в %d году';
+$translations['en']['yr_subtitle'] = 'Activity in %d';
+
+$translations['ru']['yr_years_aria'] = 'Выбор года';
+$translations['en']['yr_years_aria'] = 'Select year';
+
+$translations['ru']['yr_posts'] = 'Посты';
+$translations['en']['yr_posts'] = 'Posts';
+
+$translations['ru']['yr_comments'] = 'Комментарии';
+$translations['en']['yr_comments'] = 'Comments';
+
+$translations['ru']['yr_likes_received'] = 'Получено лайков';
+$translations['en']['yr_likes_received'] = 'Likes received';
+
+$translations['ru']['yr_views'] = 'Просмотры постов';
+$translations['en']['yr_views'] = 'Post views';
+
+$translations['ru']['yr_likes_given'] = 'Поставлено лайков';
+$translations['en']['yr_likes_given'] = 'Likes given';
+
+$translations['ru']['yr_favorites'] = 'В избранном';
+$translations['en']['yr_favorites'] = 'Saved posts';
+
+$translations['ru']['yr_best_post'] = 'Лучший пост года';
+$translations['en']['yr_best_post'] = 'Best post of the year';
+
+$translations['ru']['yr_favorite_sub'] = 'Любимый сабреддит';
+$translations['en']['yr_favorite_sub'] = 'Favorite subreddit';
+
+$translations['ru']['yr_active_days'] = 'Активных дней';
+$translations['en']['yr_active_days'] = 'Active days';
+
+$translations['ru']['yr_empty_own'] = 'За %d год активности пока нет. Опубликуйте первый пост — и он попадёт в итоги года.';
+$translations['en']['yr_empty_own'] = 'No activity in %d yet. Publish your first post and it will appear in your year in review.';
+
+$translations['ru']['yr_empty_other'] = 'За %d год активности нет.';
+$translations['en']['yr_empty_other'] = 'No activity in %d.';
+
+$translations['ru']['yr_go_create'] = 'Создать пост';
+$translations['en']['yr_go_create'] = 'Create a post';
+
+// Кнопка-приглашение в профиле
+$translations['ru']['yr_cta_title'] = 'Итоги года';
+$translations['en']['yr_cta_title'] = 'Year in review';
+
+$translations['ru']['yr_cta_text_own'] = 'Внутри подарка — ваша статистика, лучший пост и поздравление за %d год.';
+$translations['en']['yr_cta_text_own'] = 'Inside the gift are your stats, best post and a greeting for %d.';
+
+$translations['ru']['yr_cta_text_other'] = 'Подарок с итогами u/%s за %d год.';
+$translations['en']['yr_cta_text_other'] = 'A gift with u/%s’s %d year in review.';
+
+$translations['ru']['yr_open'] = 'Открыть итоги года';
+$translations['en']['yr_open'] = 'Open year in review';
+
+// Страница итогов года
+$translations['ru']['yr_back_profile'] = 'В профиль';
+$translations['en']['yr_back_profile'] = 'Back to profile';
+
+$translations['ru']['yr_gift_aria'] = 'Подарок с итогами года';
+$translations['en']['yr_gift_aria'] = 'Gift with the year in review';
+
+$translations['ru']['yr_gift_title_own'] = 'Подарок для вас';
+$translations['en']['yr_gift_title_own'] = 'A gift for you';
+
+$translations['ru']['yr_gift_title_other'] = 'Подарок для u/%s';
+$translations['en']['yr_gift_title_other'] = 'A gift for u/%s';
+
+$translations['ru']['yr_gift_sub'] = 'Внутри спрятаны итоги %d года: статистика, лучший пост и поздравление.';
+$translations['en']['yr_gift_sub'] = 'Inside are the %d highlights: stats, best post and a greeting.';
+
+$translations['ru']['yr_gift_open'] = 'Открыть подарок';
+$translations['en']['yr_gift_open'] = 'Open the gift';
+
+$translations['ru']['yr_gift_hint'] = 'Нажмите на кнопку, чтобы развернуть подарок';
+$translations['en']['yr_gift_hint'] = 'Press the button to unwrap the gift';
+
+$translations['ru']['yr_kicker'] = 'MonoTalk · Итоги года';
+$translations['en']['yr_kicker'] = 'MonoTalk · Year in review';
+
+$translations['ru']['yr_hero_own'] = 'Ваш год в MonoTalk';
+$translations['en']['yr_hero_own'] = 'Your year on MonoTalk';
+
+$translations['ru']['yr_hero_other'] = 'Год u/%s в MonoTalk';
+$translations['en']['yr_hero_other'] = 'u/%s’s year on MonoTalk';
+
+$translations['ru']['yr_stats_title'] = 'Цифры года';
+$translations['en']['yr_stats_title'] = 'The year in numbers';
+
+$translations['ru']['yr_highlights_title'] = 'Главные моменты';
+$translations['en']['yr_highlights_title'] = 'Highlights';
+
+$translations['ru']['yr_congrats_title'] = 'С наступающим Новым годом!';
+$translations['en']['yr_congrats_title'] = 'Happy New Year!';
+
+$translations['ru']['yr_congrats_own'] = 'Пусть новый год принесёт ещё больше ярких постов, тёплых обсуждений и поводов для гордости. Спасибо, что были с MonoTalk в %d году!';
+$translations['en']['yr_congrats_own'] = 'May the new year bring even more great posts, warm discussions and reasons to be proud. Thank you for being with MonoTalk in %d!';
+
+$translations['ru']['yr_congrats_other'] = 'Поздравляем u/%s с наступающим Новым годом! Пусть следующий год будет ещё ярче и добрее.';
+$translations['en']['yr_congrats_other'] = 'Wishing u/%s a happy New Year! May the next year be even brighter and kinder.';
+
+$translations['ru']['yr_signature'] = '— команда MonoTalk';
+$translations['en']['yr_signature'] = '— the MonoTalk team';
+
+$translations['ru']['yr_empty_title'] = 'В подарке пока пусто';
+$translations['en']['yr_empty_title'] = 'The gift is still empty';
+
+$translations['ru']['yr_level_badge'] = 'Уровень %d';
+$translations['en']['yr_level_badge'] = 'Level %d';
+
+// Страница поддержки проекта
+$translations['ru']['donate_title'] = 'Поддержать проект';
+$translations['en']['donate_title'] = 'Support the project';
+
+$translations['ru']['donate_kicker'] = 'MonoTalk · Поддержка проекта';
+$translations['en']['donate_kicker'] = 'MonoTalk · Support the project';
+
+$translations['ru']['donate_heading'] = 'Поддержите MonoTalk';
+$translations['en']['donate_heading'] = 'Support MonoTalk';
+
+$translations['ru']['donate_intro'] = 'MonoTalk развивается благодаря сообществу. Если вам нравится форум, вы можете поддержать проект криптовалютой — это помогает оплачивать сервер и создавать новые возможности.';
+$translations['en']['donate_intro'] = 'MonoTalk grows thanks to its community. If you enjoy the forum, you can support the project with crypto — it helps pay for the server and build new features.';
+
+$translations['ru']['donate_choose'] = 'Выберите удобную сеть и переведите любую сумму на адрес ниже.';
+$translations['en']['donate_choose'] = 'Pick a convenient network and send any amount to the address below.';
+
+$translations['ru']['donate_network'] = 'Сеть';
+$translations['en']['donate_network'] = 'Network';
+
+$translations['ru']['donate_copy'] = 'Скопировать адрес';
+$translations['en']['donate_copy'] = 'Copy address';
+
+$translations['ru']['donate_copied'] = 'Скопировано';
+$translations['en']['donate_copied'] = 'Copied';
+
+$translations['ru']['donate_error'] = 'Выделите адрес вручную';
+$translations['en']['donate_error'] = 'Select the address manually';
+
+$translations['ru']['donate_warning'] = 'Отправляйте только %s в сети %s — переводы через другие сети могут быть потеряны.';
+$translations['en']['donate_warning'] = 'Send only %s on the %s network — transfers via other networks may be lost.';
+
+$translations['ru']['donate_verify'] = 'Перед отправкой всегда сверяйте адрес в своём кошельке.';
+$translations['en']['donate_verify'] = 'Always double-check the address in your wallet before sending.';
+
+$translations['ru']['donate_thanks_title'] = 'Спасибо за поддержку!';
+$translations['en']['donate_thanks_title'] = 'Thank you for your support!';
+
+$translations['ru']['donate_thanks_text'] = 'Каждая сумма важна — благодаря вам MonoTalk становится лучше. Спасибо, что вы с нами.';
+$translations['en']['donate_thanks_text'] = 'Every contribution matters — thanks to you MonoTalk keeps getting better. Thank you for being with us.';
+
+$translations['ru']['donate_back'] = 'На главную';
+$translations['en']['donate_back'] = 'Back to home';
+
+$translations['ru']['donate_aria'] = 'Крипто-кошельки для поддержки проекта';
+$translations['en']['donate_aria'] = 'Crypto wallets to support the project';
+
+// Напоминание об итогах года
+$translations['ru']['yr_reminder_title'] = 'С Новым годом!';
+$translations['en']['yr_reminder_title'] = 'Happy New Year!';
+
+$translations['ru']['yr_reminder_text'] = 'Загляните в профиль и откройте подарок с вашими итогами года.';
+$translations['en']['yr_reminder_text'] = 'Head to your profile and unwrap the gift with your year in review.';
+
+$translations['ru']['yr_reminder_open'] = 'Открыть итоги года';
+$translations['en']['yr_reminder_open'] = 'Open year in review';
+
+$translations['ru']['yr_reminder_profile'] = 'В профиль';
+$translations['en']['yr_reminder_profile'] = 'Go to profile';
+
+$translations['ru']['yr_reminder_close'] = 'Закрыть уведомление';
+$translations['en']['yr_reminder_close'] = 'Dismiss notification';
+
+$translations['ru']['yr_reminder_aria'] = 'Напоминание об итогах года';
+$translations['en']['yr_reminder_aria'] = 'Year in review reminder';
+
 function getLang(): string {
     $allowed = ['ru', 'en'];
     if (isset($_GET['lang']) && in_array($_GET['lang'], $allowed, true)) {

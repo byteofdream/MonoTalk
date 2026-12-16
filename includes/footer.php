@@ -1,6 +1,24 @@
     <footer class="footer">
-        <p>MonoTalk © <?= date('Y') ?></p>
+        <p>MonoTalk c <?= date('Y') ?></p>
     </footer>
+    <?php
+    $footerScript = basename((string)($_SERVER['SCRIPT_NAME'] ?? ''));
+    if (!empty($headerUser) && $footerScript !== 'year_review.php'):
+    ?>
+    <aside class="year-reminder" id="yearReminder" aria-label="<?= e(t('yr_reminder_aria')) ?>" hidden>
+        <button type="button" class="year-reminder-close" id="yearReminderClose" aria-label="<?= e(t('yr_reminder_close')) ?>">&times;</button>
+        <span class="year-reminder-icon" aria-hidden="true">🎁</span>
+        <div class="year-reminder-copy">
+            <h2><?= e(t('yr_reminder_title')) ?></h2>
+            <p><?= e(t('yr_reminder_text')) ?></p>
+        </div>
+        <div class="year-reminder-actions">
+            <a class="btn-primary year-reminder-btn" href="<?= e(BASE_URL) ?>year_review.php"><?= e(t('yr_reminder_open')) ?></a>
+            <a class="year-reminder-link" href="<?= e(BASE_URL) ?>profile.php"><?= e(t('yr_reminder_profile')) ?></a>
+        </div>
+    </aside>
+    <script src="<?= e(BASE_URL) ?>assets/year-reminder.js"></script>
+    <?php endif; ?>
     <script src="<?= e(BASE_URL) ?>assets/trust-system.js"></script>
     <script src="<?= e(BASE_URL) ?>assets/level-system.js"></script>
     <script src="<?= e(BASE_URL) ?>assets/script.js"></script>
