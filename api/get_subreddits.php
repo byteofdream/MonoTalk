@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET' && $_SERVER['REQUEST_METHOD'] !== 'POST
     exit;
 }
 
-$input = $_SERVER['REQUEST_METHOD'] === 'POST' ? ($_POST + json_decode(file_get_contents('php://input'), true) ?? []) : $_GET;
+$input = $_SERVER['REQUEST_METHOD'] === 'POST' ? getRequestInput() : $_GET;
 
 $limit = isset($input['limit']) ? (int)$input['limit'] : 0;
 $offset = isset($input['offset']) ? max(0, (int)$input['offset']) : 0;

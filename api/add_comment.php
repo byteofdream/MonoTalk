@@ -29,7 +29,7 @@ if (!checkSpamProtection('add_comment', 5)) {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+$input = getRequestInput();
 $postId = (int)($input['post_id'] ?? 0);
 $content = trim($input['content'] ?? '');
 $anonymous = !empty($input['anonymous']);

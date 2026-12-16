@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+$input = getRequestInput();
 $username = trim($input['username'] ?? '');
 $password = $input['password'] ?? '';
 
@@ -58,10 +58,7 @@ if (isUserBanned($user)) {
 }
 
 loginUser((int)$user['id']);
-$redirect = trim($input['redirect'] ?? '');
-if ($redirect === '' || strpos($redirect, '://') !== false) {
-    $redirect = BASE_URL . 'index.php';
-}
+$redirect = sanitizeRedirect($input['redirect'] ?? '', BASE_URL . 'index.php');
 
 echo json_encode([
     'success' => true,

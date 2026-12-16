@@ -18,8 +18,7 @@ if (empty($currentUser['verified'])) {
 
 $id = $_GET['id'] ?? '';
 $action = $_GET['action'] ?? '';
-$redirect = $_GET['redirect'] ?? '/admin.php';
-if (strpos($redirect, '://') !== false) $redirect = '/admin.php';
+$redirect = sanitizeRedirect($_GET['redirect'] ?? '', BASE_URL . 'admin.php');
 
 switch ($action) {
     case 'verify':

@@ -30,7 +30,7 @@ if (!checkSpamProtection('create_post', 10)) {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+$input = getRequestInput();
 $title = trim($input['title'] ?? '');
 $content = trim($input['content'] ?? '');
 $category = trim($input['category'] ?? '');

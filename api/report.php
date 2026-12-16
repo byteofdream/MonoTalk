@@ -27,7 +27,7 @@ if (!checkSpamProtection('create_report', 10)) {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+$input = getRequestInput();
 $type = $input['target_type'] ?? '';
 $targetId = (int)($input['target_id'] ?? 0);
 $reason = trim($input['reason'] ?? '');

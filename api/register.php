@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+$input = getRequestInput();
 $username = trim($input['username'] ?? '');
 $password = $input['password'] ?? '';
 $email = trim($input['email'] ?? '');

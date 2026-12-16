@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET' && $_SERVER['REQUEST_METHOD'] !== 'POST
     exit;
 }
 
-$input = $_SERVER['REQUEST_METHOD'] === 'POST' ? ($_POST + json_decode(file_get_contents('php://input'), true) ?? []) : $_GET;
+$input = $_SERVER['REQUEST_METHOD'] === 'POST' ? getRequestInput() : $_GET;
 
 $postId = isset($input['post_id']) ? (int)$input['post_id'] : 0;
 

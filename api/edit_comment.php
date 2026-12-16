@@ -22,7 +22,7 @@ if (!isLoggedIn()) {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+$input = getRequestInput();
 $commentId = (int)($input['comment_id'] ?? 0);
 $content = trim($input['content'] ?? '');
 $removeImage = !empty($input['remove_image']);

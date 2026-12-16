@@ -10,7 +10,7 @@ require_once __DIR__ . '/../includes/functions.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
-$input = $_SERVER['REQUEST_METHOD'] === 'POST' ? ($_POST + json_decode(file_get_contents('php://input'), true) ?? []) : $_GET;
+$input = $_SERVER['REQUEST_METHOD'] === 'POST' ? getRequestInput() : $_GET;
 $query = trim((string)($input['query'] ?? $input['search'] ?? ''));
 
 if ($query === '') {

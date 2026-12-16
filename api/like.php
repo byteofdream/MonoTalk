@@ -23,7 +23,7 @@ if (!isLoggedIn()) {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+$input = getRequestInput();
 $type = $input['type'] ?? ''; // 'post' или 'comment'
 $targetId = (int)($input['target_id'] ?? 0);
 $user = getCurrentUser();

@@ -21,7 +21,7 @@ if (!isLoggedIn()) {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+$input = getRequestInput();
 $postId = (int)($input['post_id'] ?? 0);
 $userId = (int)getCurrentUser()['id'];
 

@@ -24,7 +24,7 @@ if (empty($currentUser['verified'])) {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true) ?? [];
+$input = getJsonBody();
 // Если передан явный статус — ставим его, иначе переключаем
 if (array_key_exists('enabled', $input)) {
     $enabled = (bool)$input['enabled'];

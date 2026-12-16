@@ -21,7 +21,7 @@ if (!isLoggedIn()) {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+$input = getRequestInput();
 $subredditId = trim($input['subreddit_id'] ?? '');
 $action = trim($input['action'] ?? '');
 

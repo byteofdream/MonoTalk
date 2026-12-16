@@ -26,7 +26,7 @@ if (!checkSpamProtection('create_subreddit', 20)) {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+$input = getRequestInput();
 $name = trim($input['name'] ?? '');
 $description = trim($input['description'] ?? '');
 $emoji = trim($input['emoji'] ?? '');
