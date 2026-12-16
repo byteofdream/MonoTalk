@@ -35,7 +35,7 @@ $category = getSubredditById($post['category'] ?? '');
 $currentUser = isLoggedIn() ? getCurrentUser() : null;
 $postLiked = $currentUser && hasUserLiked($currentUser['id'], 'post', $postId);
 $isPostAuthor = $currentUser && (int)($post['author_id'] ?? 0) === (int)$currentUser['id'];
-$pageTitle = e($post['title']);
+$pageTitle = (string)($post['title'] ?? '');
 
 // Дерево комментариев: корни + дети по parent_id
 $commentIds = array_flip(array_map(static fn(array $c): int => (int)($c['id'] ?? 0), $comments));

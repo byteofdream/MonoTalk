@@ -12,7 +12,7 @@ if (isLoggedIn()) {
 }
 
 $pageTitle = 'Вход';
-$redirect = $_GET['redirect'] ?? BASE_URL . 'index.php';
+$redirect = sanitizeRedirect($_GET['redirect'] ?? '', BASE_URL . 'index.php');
 
 // Капча
 $captchaA = rand(1, 9);

@@ -202,7 +202,7 @@ $excerptLength = 500;
         <div class="sidebar-card">
             <h3><?= e(t('support_title')) ?></h3>
             <p style="margin-bottom: 15px;"><?= e(t('support_text')) ?></p>
-            <a style="width: 100%;" href="https://buymeacoffee.com/dreamybyte" class="btn-primary"><center><?= e(t('support_btn')) ?></center></a>
+            <a href="<?= e(BASE_URL) ?>donate.php" class="btn-primary btn-block sidebar-btn"><?= e(t('support_btn')) ?></a>
         </div>
 
         <div class="sidebar-card sidebar-footer">

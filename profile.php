@@ -81,6 +81,10 @@ $xpRemaining = !empty($levelProgress['max_level'])
 $xpTarget = $levelProgress['next_level_xp'] ?? (int)$levelProgress['xp'];
 $xpLabel = number_format((int)$levelProgress['xp']) . ' / ' . number_format((int)$xpTarget);
 
+// Ссылка на отдельную страницу итогов года
+$currentYear = (int)date('Y');
+$yearReviewUrl = BASE_URL . 'year_review.php' . ($isOwnProfile ? '' : '?user=' . urlencode((string)$user['username']));
+
 $pageTitle = $user['username'];
 ?>
 <?php include __DIR__ . '/includes/header.php'; ?>
@@ -177,6 +181,15 @@ $pageTitle = $user['username'];
         <?php endif; ?>
 
     </div>
+
+    <section class="year-review-cta sidebar-card"<?= $profileAccent !== '' ? ' style="--profile-accent: ' . e($profileAccent) . '"' : '' ?>>
+        <span class="year-review-cta-icon" aria-hidden="true">🎁</span>
+        <div class="year-review-cta-copy">
+            <h2><?= e(t('yr_cta_title')) ?></h2>
+            <p><?= e($isOwnProfile ? sprintf(t('yr_cta_text_own'), $currentYear) : sprintf(t('yr_cta_text_other'), (string)$user['username'], $currentYear)) ?></p>
+        </div>
+        <a class="btn-primary year-review-cta-btn" href="<?= e($yearReviewUrl) ?>"><?= e(t('yr_open')) ?></a>
+    </section>
 
     <?php if (!empty($user['bio'])): ?>
     <section class="profile-bio-card sidebar-card">

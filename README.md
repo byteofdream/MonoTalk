@@ -77,6 +77,7 @@ Lightweight, easy to deploy, and ready for free hosting (e.g. InfinityFree).
 - **i18n** — Russian and English, switchable from the header or Settings
 - **Themes** — light / dark (cookie-based, no flash on load)
 - **Compact mode** and **hide images** options
+- **Year in review** - a separate gift-wrapped page (`year_review.php`) opened from the profile: yearly activity stats, best post, favorite subreddit, year switcher and a New Year greeting
 - **News page**, **Rules page**, **Welcome flow**
 - **Custom error pages** — 403 / 404 / 500 wired through `.htaccess`
 - **Responsive** — works on desktop and mobile
@@ -314,7 +315,7 @@ Everything lives in `data/*.json`. Helpers are in `includes/db.php`:
 `settings.php?tab=…`:
 
 - **General** — interface language, compact mode, hide post images
-- **Appearance** — light / dark theme with previews
+- **Appearance** - light / dark theme with previews
 - **About** — a short blurb about MonoTalk and the project's GitHub link
 
 ### Language & theme
