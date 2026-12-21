@@ -898,3 +898,75 @@ function searchUsers(string $query): array {
     
     return $results;
 }
+
+/**
+ * Единая система иконок MonoTalk (inline SVG, наследует цвет текста).
+ */
+function monoIcon(string $name, string $class = ''): string {
+    static $icons = null;
+    if ($icons === null) {
+        $icons = [
+            'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+            'close' => '<path d="M18 6 6 18M6 6l12 12"/>',
+            'book' => '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+            'grid' => '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+            'apps' => '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 9.5h.01M11 9.5h.01M14 9.5h.01"/>',
+            'send' => '<path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/>',
+            'chevron' => '<path d="m6 9 6 6 6-6"/>',
+            'home' => '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/><path d="M9 22V12h6v10"/>',
+            'user' => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+            'settings' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>',
+            'plus' => '<path d="M12 5v14M5 12h14"/>',
+            'search' => '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>',
+            'download' => '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
+            'monitor' => '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+            'phone' => '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/>',
+            'android' => '<path d="M7 9h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9Z"/><path d="M8 6 6.5 3.5M16 6l1.5-2.5"/><path d="M9.5 13h.01M14.5 13h.01"/>',
+            'arrow-left' => '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+            'spark' => '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>',
+            'bell' => '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+            'edit' => '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+            'logout' => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+        ];
+    }
+
+    $path = $icons[$name] ?? $icons['spark'];
+    $classAttr = trim('mt-icon ' . $class);
+
+    return '<svg class="' . e($classAttr) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $path . '</svg>';
+}
+
+/**
+ * CSRF-токен текущей сессии.
+ */
+function csrfToken(): string {
+    if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+/**
+ * Проверка CSRF-токена.
+ */
+function verifyCsrfToken(?string $token): bool {
+    $token = is_string($token) ? trim($token) : '';
+    if ($token === '') {
+        return false;
+    }
+    return hash_equals(csrfToken(), $token);
+}
+
+/**
+ * Токен из заголовка X-CSRF-Token или из полей запроса.
+ */
+function getRequestCsrfToken(?array $input = null): string {
+    $header = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+    if (is_string($header) && trim($header) !== '') {
+        return trim($header);
+    }
+    if ($input === null) {
+        $input = getRequestInput();
+    }
+    return trim((string)($input['_csrf'] ?? $input['csrf_token'] ?? $_POST['_csrf'] ?? ''));
+}

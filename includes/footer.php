@@ -21,6 +21,17 @@
     <?php endif; ?>
     <script src="<?= e(BASE_URL) ?>assets/trust-system.js"></script>
     <script src="<?= e(BASE_URL) ?>assets/level-system.js"></script>
-    <script src="<?= e(BASE_URL) ?>assets/script.js"></script>
+    <script src="<?= e(BASE_URL) ?>assets/sidebar.js?v=<?= (int)@filemtime(__DIR__ . '/../assets/sidebar.js') ?>"></script>
+    <script src="<?= e(BASE_URL) ?>assets/script.js?v=<?= (int)@filemtime(__DIR__ . '/../assets/script.js') ?>"></script>
+    <?php if (in_array($footerScript, ['login.php', 'register.php'], true)): ?>
+    <script src="<?= e(BASE_URL) ?>assets/monogate.js?v=<?= (int)@filemtime(__DIR__ . '/../assets/monogate.js') ?>"></script>
+    <?php endif; ?>
+    <script src="<?= e(BASE_URL) ?>assets/motion.js?v=<?= (int)@filemtime(__DIR__ . '/../assets/motion.js') ?>"></script>
+    <?php if (in_array($footerScript, ['index.php', 'post.php'], true)): ?>
+    <script src="<?= e(BASE_URL) ?>assets/polls.js?v=<?= (int)@filemtime(__DIR__ . '/../assets/polls.js') ?>"></script>
+    <?php endif; ?>
+    <?php if ($footerScript === 'messages.php'): ?>
+    <script src="<?= e(BASE_URL) ?>assets/messages.js"></script>
+    <?php endif; ?>
 </body>
 </html>

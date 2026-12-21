@@ -663,6 +663,300 @@ $translations['en']['yr_reminder_close'] = 'Dismiss notification';
 $translations['ru']['yr_reminder_aria'] = 'Напоминание об итогах года';
 $translations['en']['yr_reminder_aria'] = 'Year in review reminder';
 
+// Боковое меню Sidebar
+$translations['ru']['sidebar_open'] = 'Открыть меню';
+$translations['en']['sidebar_open'] = 'Open menu';
+
+$translations['ru']['sidebar_close'] = 'Закрыть меню';
+$translations['en']['sidebar_close'] = 'Close menu';
+
+$translations['ru']['sidebar_nav'] = 'Навигация MonoTalk';
+$translations['en']['sidebar_nav'] = 'MonoTalk navigation';
+
+$translations['ru']['sidebar_home'] = 'Главная';
+$translations['en']['sidebar_home'] = 'Home';
+
+$translations['ru']['sidebar_portal'] = 'Portal';
+$translations['en']['sidebar_portal'] = 'Portal';
+
+$translations['ru']['sidebar_messages'] = 'Сообщения';
+$translations['en']['sidebar_messages'] = 'Messages';
+
+$translations['ru']['sidebar_profile'] = 'Профиль';
+$translations['en']['sidebar_profile'] = 'Profile';
+
+$translations['ru']['sidebar_settings'] = 'Настройки';
+$translations['en']['sidebar_settings'] = 'Settings';
+
+$translations['ru']['sidebar_create'] = 'Создать пост';
+$translations['en']['sidebar_create'] = 'Create post';
+
+$translations['ru']['sidebar_account'] = 'Аккаунт';
+$translations['en']['sidebar_account'] = 'Account';
+
+$translations['ru']['sidebar_notifications'] = 'Уведомления';
+$translations['en']['sidebar_notifications'] = 'Notifications';
+
+$translations['ru']['sidebar_login_prompt'] = 'Войдите, чтобы видеть свои сообщества.';
+$translations['en']['sidebar_login_prompt'] = 'Log in to see your communities.';
+
+$translations['ru']['sidebar_no_subs'] = 'Вы пока не подписаны ни на одно сообщество.';
+$translations['en']['sidebar_no_subs'] = 'You are not subscribed to any community yet.';
+
+$translations['ru']['sidebar_find_subs'] = 'Найти сообщества';
+$translations['en']['sidebar_find_subs'] = 'Find communities';
+
+$translations['ru']['sidebar_guest'] = 'Гость';
+$translations['en']['sidebar_guest'] = 'Guest';
+
+$translations['ru']['sidebar_login'] = 'Войти';
+$translations['en']['sidebar_login'] = 'Log in';
+
+$translations['ru']['sidebar_register'] = 'Регистрация';
+$translations['en']['sidebar_register'] = 'Register';
+
+$translations['ru']['sidebar_logout'] = 'Выйти';
+$translations['en']['sidebar_logout'] = 'Log out';
+
+$translations['ru']['sidebar_footer'] = 'MonoTalk — сообщество и общение';
+$translations['en']['sidebar_footer'] = 'MonoTalk — community and conversations';
+
+// Личные сообщения
+$translations['ru']['messages_title'] = 'Сообщения';
+$translations['en']['messages_title'] = 'Messages';
+
+$translations['ru']['messages_dialogues'] = 'Диалоги';
+$translations['en']['messages_dialogues'] = 'Conversations';
+
+$translations['ru']['messages_subtitle'] = 'Личные переписки с участниками MonoTalk';
+$translations['en']['messages_subtitle'] = 'Private conversations with MonoTalk members';
+
+$translations['ru']['messages_unread'] = 'непрочитанных';
+$translations['en']['messages_unread'] = 'unread';
+
+$translations['ru']['messages_unread_aria'] = '%d непрочитанных сообщений';
+$translations['en']['messages_unread_aria'] = '%d unread messages';
+
+$translations['ru']['messages_empty_title'] = 'Пока нет диалогов';
+$translations['en']['messages_empty_title'] = 'No conversations yet';
+
+$translations['ru']['messages_empty_text'] = 'Откройте профиль любого участника и нажмите «Сообщение», чтобы начать переписку.';
+$translations['en']['messages_empty_text'] = 'Open any member’s profile and press “Message” to start a conversation.';
+
+$translations['ru']['messages_find_users'] = 'Найти пользователей';
+$translations['en']['messages_find_users'] = 'Find users';
+
+$translations['ru']['messages_select_title'] = 'Выберите диалог';
+$translations['en']['messages_select_title'] = 'Select a conversation';
+
+$translations['ru']['messages_select_text'] = 'Здесь появится переписка. Выберите диалог слева или начните новый из профиля пользователя.';
+$translations['en']['messages_select_text'] = 'The conversation will appear here. Pick one on the left or start a new one from a user profile.';
+
+$translations['ru']['messages_new_title'] = 'Новое сообщение';
+$translations['en']['messages_new_title'] = 'New message';
+
+$translations['ru']['messages_new_text'] = 'Напишите первое сообщение для u/%s';
+$translations['en']['messages_new_text'] = 'Write the first message to u/%s';
+
+$translations['ru']['messages_placeholder'] = 'Напишите сообщение...';
+$translations['en']['messages_placeholder'] = 'Write a message...';
+
+$translations['ru']['messages_send'] = 'Отправить';
+$translations['en']['messages_send'] = 'Send';
+
+$translations['ru']['messages_send_aria'] = 'Отправить сообщение';
+$translations['en']['messages_send_aria'] = 'Send message';
+
+$translations['ru']['messages_back'] = 'Назад к диалогам';
+$translations['en']['messages_back'] = 'Back to conversations';
+
+$translations['ru']['messages_yesterday'] = 'Вчера';
+$translations['en']['messages_yesterday'] = 'Yesterday';
+
+$translations['ru']['messages_loading'] = 'Загрузка...';
+$translations['en']['messages_loading'] = 'Loading...';
+
+$translations['ru']['messages_empty_conversation'] = 'Начните переписку';
+$translations['en']['messages_empty_conversation'] = 'Start the conversation';
+
+$translations['ru']['messages_empty_conversation_text'] = 'Сообщений пока нет. Напишите первое — оно появится здесь.';
+$translations['en']['messages_empty_conversation_text'] = 'No messages yet. Send the first one and it will appear here.';
+
+$translations['ru']['messages_view_profile'] = 'Открыть профиль';
+$translations['en']['messages_view_profile'] = 'View profile';
+
+$translations['ru']['messages_online'] = 'В сети';
+$translations['en']['messages_online'] = 'Online';
+
+$translations['ru']['messages_offline'] = 'Не в сети';
+$translations['en']['messages_offline'] = 'Offline';
+
+$translations['ru']['messages_you'] = 'Вы';
+$translations['en']['messages_you'] = 'You';
+
+$translations['ru']['messages_new_message_toast'] = 'Новое сообщение от u/%s';
+$translations['en']['messages_new_message_toast'] = 'New message from u/%s';
+
+$translations['ru']['messages_notification_text'] = 'u/%s отправил(а) вам сообщение';
+$translations['en']['messages_notification_text'] = 'u/%s sent you a message';
+
+$translations['ru']['messages_error_recipient'] = 'Получатель не найден';
+$translations['en']['messages_error_recipient'] = 'Recipient not found';
+
+$translations['ru']['messages_error_self'] = 'Нельзя написать сообщение самому себе';
+$translations['en']['messages_error_self'] = 'You cannot message yourself';
+
+$translations['ru']['messages_error_empty'] = 'Введите сообщение';
+$translations['en']['messages_error_empty'] = 'Enter a message';
+
+$translations['ru']['messages_error_long'] = 'Сообщение слишком длинное (максимум %d символов)';
+$translations['en']['messages_error_long'] = 'The message is too long (maximum %d characters)';
+
+$translations['ru']['messages_error_csrf'] = 'Сессия устарела. Обновите страницу и попробуйте снова';
+$translations['en']['messages_error_csrf'] = 'Session expired. Refresh the page and try again';
+
+$translations['ru']['messages_error_banned'] = 'Ваш аккаунт заблокирован';
+$translations['en']['messages_error_banned'] = 'Your account is banned';
+
+$translations['ru']['messages_error_rate'] = 'Не так быстро. Подождите секунду перед отправкой';
+$translations['en']['messages_error_rate'] = 'Too fast. Wait a second before sending';
+
+$translations['ru']['messages_error_send'] = 'Не удалось отправить сообщение';
+$translations['en']['messages_error_send'] = 'Failed to send the message';
+
+$translations['ru']['messages_error_not_found'] = 'Диалог не найден';
+$translations['en']['messages_error_not_found'] = 'Conversation not found';
+
+$translations['ru']['messages_error_forbidden'] = 'Нет доступа к этому диалогу';
+$translations['en']['messages_error_forbidden'] = 'You do not have access to this conversation';
+
+$translations['ru']['messages_error_load'] = 'Не удалось загрузить сообщения';
+$translations['en']['messages_error_load'] = 'Failed to load messages';
+
+$translations['ru']['messages_error_network'] = 'Ошибка сети. Проверьте подключение';
+$translations['en']['messages_error_network'] = 'Network error. Check your connection';
+
+// Кнопка в профиле
+$translations['ru']['profile_message'] = 'Сообщение';
+$translations['en']['profile_message'] = 'Message';
+
+// Portal
+$translations['ru']['portal_title'] = 'Portal';
+$translations['en']['portal_title'] = 'Portal';
+
+$translations['ru']['portal_kicker'] = 'MonoTalk · Приложения';
+$translations['en']['portal_kicker'] = 'MonoTalk · Apps';
+
+$translations['ru']['portal_heading'] = 'Портал приложений';
+$translations['en']['portal_heading'] = 'App portal';
+
+$translations['ru']['portal_intro'] = 'Приложения MonoTalk для компьютера и телефона: лента, сообщества и личные сообщения всегда под рукой.';
+$translations['en']['portal_intro'] = 'MonoTalk apps for desktop and mobile: your feed, communities and private messages always within reach.';
+
+$translations['ru']['portal_desktop_title'] = 'MonoTalk Desktop';
+$translations['en']['portal_desktop_title'] = 'MonoTalk Desktop';
+
+$translations['ru']['portal_desktop_platform'] = 'Windows · macOS · Linux';
+$translations['en']['portal_desktop_platform'] = 'Windows · macOS · Linux';
+
+$translations['ru']['portal_desktop_desc'] = 'Полноценное приложение MonoTalk для компьютера: удобная лента, сообщества, уведомления и личные сообщения в отдельном окне.';
+$translations['en']['portal_desktop_desc'] = 'The full MonoTalk experience on your computer: a comfortable feed, communities, notifications and private messages in a dedicated window.';
+
+$translations['ru']['portal_feature_1'] = 'Лента и сообщества';
+$translations['en']['portal_feature_1'] = 'Feed and communities';
+
+$translations['ru']['portal_feature_2'] = 'Личные сообщения';
+$translations['en']['portal_feature_2'] = 'Private messages';
+
+$translations['ru']['portal_feature_3'] = 'Уведомления';
+$translations['en']['portal_feature_3'] = 'Notifications';
+
+$translations['ru']['portal_version'] = 'Версия';
+$translations['en']['portal_version'] = 'Version';
+
+$translations['ru']['portal_download'] = 'Скачать';
+$translations['en']['portal_download'] = 'Download';
+
+$translations['ru']['portal_available'] = 'Доступно';
+$translations['en']['portal_available'] = 'Available';
+
+$translations['ru']['portal_desktop_note'] = 'Установочный файл ещё не опубликован. Он появится здесь, как только сборка будет готова.';
+$translations['en']['portal_desktop_note'] = 'The installer is not published yet. It will appear here as soon as the build is ready.';
+
+$translations['ru']['portal_desktop_note_ready'] = 'Установщик для Windows x64 уже доступен: скачайте файл и запустите его, чтобы установить MonoTalk Desktop.';
+$translations['en']['portal_desktop_note_ready'] = 'The Windows x64 installer is available: download the file and run it to install MonoTalk Desktop.';
+
+$translations['ru']['portal_mobile_title'] = 'MonoTalk Mobile';
+$translations['en']['portal_mobile_title'] = 'MonoTalk Mobile';
+
+$translations['ru']['portal_ios_title'] = 'MonoTalk for iOS';
+$translations['en']['portal_ios_title'] = 'MonoTalk for iOS';
+
+$translations['ru']['portal_ios_platform'] = 'iPhone · iPad';
+$translations['en']['portal_ios_platform'] = 'iPhone · iPad';
+
+$translations['ru']['portal_ios_desc'] = 'Приложение для iPhone и iPad с лентой, сообществами и личными сообщениями.';
+$translations['en']['portal_ios_desc'] = 'An app for iPhone and iPad with your feed, communities and private messages.';
+
+$translations['ru']['portal_android_title'] = 'MonoTalk for Android';
+$translations['en']['portal_android_title'] = 'MonoTalk for Android';
+
+$translations['ru']['portal_android_platform'] = 'Android';
+$translations['en']['portal_android_platform'] = 'Android';
+
+$translations['ru']['portal_android_desc'] = 'Приложение для Android-смартфонов и планшетов — MonoTalk всегда с собой.';
+$translations['en']['portal_android_desc'] = 'An app for Android phones and tablets — MonoTalk wherever you go.';
+
+$translations['ru']['portal_coming_soon'] = 'Coming Soon';
+$translations['en']['portal_coming_soon'] = 'Coming Soon';
+
+$translations['ru']['portal_coming_soon_note'] = 'Приложение ещё в разработке. Ссылка на скачивание появится после релиза.';
+$translations['en']['portal_coming_soon_note'] = 'The app is still in development. A download link will appear after release.';
+
+$translations['ru']['portal_desktop_badge_soon'] = 'Скоро';
+$translations['en']['portal_desktop_badge_soon'] = 'Soon';
+
+$translations['ru']['portal_status'] = 'Статус';
+$translations['en']['portal_status'] = 'Status';
+
+$translations['ru']['portal_back_home'] = 'На главную';
+$translations['en']['portal_back_home'] = 'Back to home';
+
+$translations['ru']['social_err_auth'] = 'Войдите в аккаунт, чтобы проголосовать.';
+$translations['en']['social_err_auth'] = 'Sign in to vote.';
+$translations['ru']['social_err_csrf'] = 'Сессия устарела. Обновите страницу и попробуйте снова.';
+$translations['en']['social_err_csrf'] = 'Session expired. Refresh the page and try again.';
+$translations['ru']['social_err_rate'] = 'Подождите немного перед следующим голосом.';
+$translations['en']['social_err_rate'] = 'Please wait before voting again.';
+$translations['ru']['social_err_not_found'] = 'Голосование не найдено.';
+$translations['en']['social_err_not_found'] = 'Poll not found.';
+$translations['ru']['social_err_closed'] = 'Голосование завершено.';
+$translations['en']['social_err_closed'] = 'Voting has ended.';
+$translations['ru']['social_err_voted'] = 'Вы уже голосовали в этом опросе.';
+$translations['en']['social_err_voted'] = 'You have already voted.';
+$translations['ru']['social_err_options'] = 'Выберите допустимые варианты ответа.';
+$translations['en']['social_err_options'] = 'Choose valid poll options.';
+$translations['ru']['social_err_unavailable'] = 'Голосование временно недоступно.';
+$translations['en']['social_err_unavailable'] = 'Poll is temporarily unavailable.';
+$translations['ru']['social_err_save'] = 'Не удалось сохранить голос.';
+$translations['en']['social_err_save'] = 'Could not save your vote.';
+$translations['ru']['social_err_admin'] = 'Требуется доступ администратора.';
+$translations['en']['social_err_admin'] = 'Administrator access required.';
+$translations['ru']['social_err_schedule'] = 'Не удалось сохранить расписание.';
+$translations['en']['social_err_schedule'] = 'Could not save the schedule.';
+
+// MonoGate
+$translations['ru']['monogate_verify'] = 'Подтвердите, что вы не робот';
+$translations['en']['monogate_verify'] = 'Verify you are human';
+$translations['ru']['monogate_checking'] = 'Проверка...';
+$translations['en']['monogate_checking'] = 'Checking...';
+$translations['ru']['monogate_verified'] = 'Проверка пройдена';
+$translations['en']['monogate_verified'] = 'Verification passed';
+$translations['ru']['monogate_error'] = 'Ошибка проверки. Попробуйте ещё раз';
+$translations['en']['monogate_error'] = 'Verification failed. Try again';
+$translations['ru']['monogate_required'] = 'Подтвердите, что вы не робот';
+$translations['en']['monogate_required'] = 'Please verify that you are human';
+
 function getLang(): string {
     $allowed = ['ru', 'en'];
     if (isset($_GET['lang']) && in_array($_GET['lang'], $allowed, true)) {
