@@ -362,6 +362,12 @@ function initLoginForm() {
     
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
+        const gate = form.querySelector('[data-monogate]');
+        if (gate && !(window.MonoGate && window.MonoGate.isVerified(gate))) {
+            window.MonoGate?.prompt?.(gate);
+            toast(document.documentElement.lang === 'en' ? 'Please verify that you are human' : 'Подтвердите, что вы не робот', 'error');
+            return;
+        }
         const btn = form.querySelector('button[type="submit"]');
         btn.disabled = true;
         btn.textContent = 'Вход...';
@@ -380,6 +386,9 @@ function initLoginForm() {
             if (json.success) {
                 navigateTo(json.redirect, 'index.php');
             } else {
+                if (json.code === 'monogate') {
+                    window.MonoGate?.reset?.(gate);
+                }
                 toast(json.error || 'Ошибка входа');
                 btn.disabled = false;
                 btn.textContent = 'Войти';
@@ -399,6 +408,12 @@ function initRegisterForm() {
     
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
+        const gate = form.querySelector('[data-monogate]');
+        if (gate && !(window.MonoGate && window.MonoGate.isVerified(gate))) {
+            window.MonoGate?.prompt?.(gate);
+            toast(document.documentElement.lang === 'en' ? 'Please verify that you are human' : 'Подтвердите, что вы не робот', 'error');
+            return;
+        }
         const btn = form.querySelector('button[type="submit"]');
         btn.disabled = true;
         btn.textContent = 'Регистрация...';
@@ -417,6 +432,9 @@ function initRegisterForm() {
             if (json.success) {
                 navigateTo(json.redirect, 'welcome.php');
             } else {
+                if (json.code === 'monogate') {
+                    window.MonoGate?.reset?.(gate);
+                }
                 toast(json.error || 'Ошибка регистрации');
                 btn.disabled = false;
                 btn.textContent = 'Зарегистрироваться';
@@ -433,6 +451,32 @@ function initRegisterForm() {
 function initCreatePostForm() {
     const form = document.getElementById('createPostForm');
     if (!form) return;
+
+    const pollToggle = form.querySelector('[data-poll-toggle]');
+    const pollFields = form.querySelector('[data-poll-fields]');
+    if (pollToggle && pollFields) {
+        pollToggle.addEventListener('change', function () {
+            pollFields.hidden = !pollToggle.checked;
+            pollFields.querySelectorAll('input, button').forEach(function (field) {
+                field.disabled = !pollToggle.checked;
+                if (field.hasAttribute('data-poll-required')) field.required = pollToggle.checked;
+            });
+        });
+        const addOption = form.querySelector('[data-poll-add]');
+        const optionList = form.querySelector('[data-poll-option-list]');
+        if (addOption && optionList) {
+            addOption.addEventListener('click', function () {
+                if (optionList.querySelectorAll('input').length >= 8) return;
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.name = 'poll_options[]';
+                input.maxLength = 100;
+                input.placeholder = 'Option ' + (optionList.querySelectorAll('input').length + 1);
+                input.required = true;
+                optionList.appendChild(input);
+            });
+        }
+    }
     
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -440,13 +484,14 @@ function initCreatePostForm() {
         const title = form.querySelector('#title').value.trim();
         const content = form.querySelector('#content').value.trim();
         const imageFile = form.querySelector('[name="image"]')?.files?.[0] || null;
+        const pollEnabled = !!form.querySelector('[name="poll_enabled"]')?.checked;
         
         if (!title) {
             toast('Заполните заголовок');
             return;
         }
 
-        if (!content && !imageFile) {
+        if (!content && !imageFile && !pollEnabled) {
             toast('Добавьте текст или изображение');
             return;
         }
@@ -459,6 +504,15 @@ function initCreatePostForm() {
         formData.append('content', content);
         formData.append('category', form.querySelector('#category').value);
         formData.append('anonymous', form.querySelector('[name="anonymous"]').checked ? '1' : '0');
+        formData.append('_csrf', document.body.dataset.csrfToken || '');
+        if (pollEnabled) {
+            formData.append('poll_enabled', '1');
+            formData.append('poll_title', form.querySelector('[name="poll_title"]').value.trim());
+            form.querySelectorAll('[name="poll_options[]"]').forEach(function (input) { formData.append('poll_options[]', input.value.trim()); });
+            formData.append('poll_allow_multiple', form.querySelector('[name="poll_allow_multiple"]').checked ? '1' : '0');
+            formData.append('poll_allow_change', form.querySelector('[name="poll_allow_change"]').checked ? '1' : '0');
+            formData.append('poll_ends_at', form.querySelector('[name="poll_ends_at"]').value);
+        }
         if (imageFile) formData.append('image', imageFile);
         
         try {
