@@ -8,6 +8,7 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/leveling.php';
 require_once __DIR__ . '/../includes/trust.php';
+require_once __DIR__ . '/../includes/monogate.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -22,12 +23,10 @@ $username = trim($input['username'] ?? '');
 $password = $input['password'] ?? '';
 $email = trim($input['email'] ?? '');
 
-$captcha = trim($input['captcha'] ?? '');
-if (!isset($_SESSION['captcha_answer']) || $captcha !== (string)$_SESSION['captcha_answer']) {
-    echo json_encode(['success' => false, 'error' => 'Неверная капча']);
+if (!monogateVerify()) {
+    echo json_encode(['success' => false, 'error' => t('monogate_required'), 'code' => 'monogate']);
     exit;
 }
-unset($_SESSION['captcha_answer']);
 
 // Rate limiting
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
@@ -99,6 +98,7 @@ $users[] = $newUser;
 writeData('users.json', $users);
 
 loginUser((int)$newUser['id']);
+monogateConsume();
 echo json_encode([
     'success' => true,
     'redirect' => BASE_URL . 'welcome.php',

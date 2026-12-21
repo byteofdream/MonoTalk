@@ -6,6 +6,7 @@
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/monogate.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -39,12 +40,10 @@ if ($username === '' || $password === '') {
     exit;
 }
 
-$captcha = trim($input['captcha'] ?? '');
-if (!isset($_SESSION['captcha_answer']) || $captcha !== (string)$_SESSION['captcha_answer']) {
-    echo json_encode(['success' => false, 'error' => 'Неверная капча']);
+if (!monogateVerify()) {
+    echo json_encode(['success' => false, 'error' => t('monogate_required'), 'code' => 'monogate']);
     exit;
 }
-unset($_SESSION['captcha_answer']);
 
 $user = getUserByUsername($username);
 if (!$user || !password_verify($password, $user['password'])) {
@@ -58,6 +57,7 @@ if (isUserBanned($user)) {
 }
 
 loginUser((int)$user['id']);
+monogateConsume();
 $redirect = sanitizeRedirect($input['redirect'] ?? '', BASE_URL . 'index.php');
 
 echo json_encode([

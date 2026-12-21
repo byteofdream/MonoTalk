@@ -21,21 +21,75 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 if (!isLoggedIn()) {
+    http_response_code(401);
     echo json_encode(['success' => false, 'error' => 'Authorization required']);
     exit;
 }
 
+$input = getRequestInput();
+foreach (['title', 'content', 'category', 'poll_title', 'poll_ends_at'] as $stringField) {
+    if (array_key_exists($stringField, $input) && !is_string($input[$stringField])) {
+        http_response_code(400); echo json_encode(['success' => false, 'error' => 'Invalid request data']); exit;
+    }
+}
+if (!verifyCsrfToken(getRequestCsrfToken($input))) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'error' => 'Session expired. Refresh the page and try again.']);
+    exit;
+}
+
 if (!checkSpamProtection('create_post', 10)) {
+    http_response_code(429);
     echo json_encode(['success' => false, 'error' => 'Please wait before creating another post']);
     exit;
 }
 
-$input = getRequestInput();
 $title = trim($input['title'] ?? '');
 $content = trim($input['content'] ?? '');
 $category = trim($input['category'] ?? '');
 $anonymous = !empty($input['anonymous']);
 $imagePath = '';
+$poll = null;
+$pollEnabled = !empty($input['poll_enabled']);
+
+if ($pollEnabled) {
+    $pollTitle = trim($input['poll_title'] ?? '');
+    $optionInputs = is_array($input['poll_options'] ?? null) ? $input['poll_options'] : [];
+    $cleanOptions = [];
+    foreach ($optionInputs as $option) {
+        if (!is_string($option)) { http_response_code(400); echo json_encode(['success' => false, 'error' => 'Invalid poll option']); exit; }
+        $option = trim($option);
+        if ($option !== '') $cleanOptions[] = $option;
+    }
+    $normalized = array_map(static fn($option) => mb_strtolower($option), $cleanOptions);
+    if (mb_strlen($pollTitle) < 3 || mb_strlen($pollTitle) > 180) {
+        http_response_code(400); echo json_encode(['success' => false, 'error' => 'Poll question must be 3–180 characters']); exit;
+    }
+    if (count($cleanOptions) < 2 || count($cleanOptions) > 8 || count($cleanOptions) !== count(array_unique($normalized))) {
+        http_response_code(400); echo json_encode(['success' => false, 'error' => 'Poll needs 2–8 unique answer options']); exit;
+    }
+    foreach ($cleanOptions as $option) {
+        if (mb_strlen($option) > 100) { http_response_code(400); echo json_encode(['success' => false, 'error' => 'Each poll option must be 100 characters or fewer']); exit; }
+    }
+    $endsAt = trim((string)($input['poll_ends_at'] ?? ''));
+    if ($endsAt !== '') {
+        $endTimestamp = strtotime($endsAt);
+        if ($endTimestamp === false || $endTimestamp <= time() + 60 || $endTimestamp > time() + 90 * 86400) {
+            http_response_code(400); echo json_encode(['success' => false, 'error' => 'Choose an end time between 1 minute and 90 days from now']); exit;
+        }
+        $endsAt = date('Y-m-d H:i:s', $endTimestamp);
+    }
+    $options = [];
+    foreach ($cleanOptions as $index => $option) $options[] = ['id' => 'option_' . ($index + 1), 'text' => $option];
+    $poll = [
+        'title' => $pollTitle,
+        'options' => $options,
+        'allow_multiple' => !empty($input['poll_allow_multiple']),
+        'allow_change' => !empty($input['poll_allow_change']),
+        'ends_at' => $endsAt,
+        'created_at' => date('Y-m-d H:i:s'),
+    ];
+}
 
 if ($title === '') {
     echo json_encode(['success' => false, 'error' => 'Title is required']);
@@ -94,12 +148,12 @@ if (isset($_FILES['image']) && ($_FILES['image']['error'] ?? UPLOAD_ERR_NO_FILE)
     $imagePath = 'uploads/posts/' . $filename;
 }
 
-if ($content === '' && $imagePath === '') {
+if ($content === '' && $imagePath === '' && $poll === null) {
     echo json_encode(['success' => false, 'error' => 'Add text or image']);
     exit;
 }
 
-$moderation = moderateSubmissionOrFail($user, trim($title . "\n\n" . $content), [
+$moderation = moderateSubmissionOrFail($user, trim($title . "\n\n" . $content . "\n\n" . ($poll['title'] ?? '') . "\n" . implode("\n", array_column($poll['options'] ?? [], 'text'))), [
     'entity' => 'post',
     'action' => 'create',
     'user_id' => (int)$user['id']
@@ -132,6 +186,7 @@ $newPost = [
     'needs_moderation' => !empty($trustData['needs_moderation']),
     'trusted_author' => !empty($trustData['is_trusted']),
 ];
+if ($poll !== null) $newPost['poll'] = $poll;
 
 $posts[] = $newPost;
 writeData('posts.json', $posts);
