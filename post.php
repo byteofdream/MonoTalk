@@ -8,6 +8,7 @@ require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/lang.php';
+require_once __DIR__ . '/includes/poll_widget.php';
 
 $lang = getLang();
 $postId = (int)($_GET['id'] ?? 0);
@@ -100,7 +101,7 @@ function renderCommentCard(array $comment, ?array $currentUser, string $lang, in
 ?>
 <?php include __DIR__ . '/includes/header.php'; ?>
 
-<main class="main-layout post-page-layout">
+<main class="main-layout main-layout--single main-layout--post post-page-layout">
     <div class="content-area post-content-area">
         <div id="postSkeleton">
             <div class="skeleton-card"><div class="skeleton-line w40"></div><div class="skeleton-line w80"></div><div class="skeleton-line w60"></div></div>
@@ -125,6 +126,7 @@ function renderCommentCard(array $comment, ?array $currentUser, string $lang, in
                     <?php endif; ?>
                 </div>
                 <?= renderPostContentBlocks((string)($post['content'] ?? ''), (string)($post['image'] ?? ''), BASE_URL) ?>
+                <?php if (!empty($post['poll'])) renderPollWidget($post, (int)($currentUser['id'] ?? 0), $lang); ?>
                 <div class="post-actions-bar">
                     <span class="action-link">💬 <?= count($comments) ?> <?= e(t('post_comments_count')) ?></span>
                     <button class="action-link copy-link-btn" data-url="<?= e(BASE_URL) ?>post.php?id=<?= $postId ?>">📋 Скопировать ссылку</button>
@@ -177,24 +179,7 @@ function renderCommentCard(array $comment, ?array $currentUser, string $lang, in
         </div><!-- /postContent -->
     </div>
 
-    <aside class="sidebar">
-        <div class="sidebar-card">
-            <h3><?= e(t('post_about')) ?></h3>
-            <dl class="post-stats-dl">
-                <dt><?= e(t('post_author')) ?></dt>
-                <dd><?php if ((int)($post['author_id'] ?? 0) > 0): $authorId = (int)($post['author_id'] ?? 0); ?><a href="<?= e(BASE_URL) ?>profile.php?user=<?= e($post['author_name'] ?? '') ?>">u/<?= e($post['author_name'] ?? '') ?></a><?= isUserVerifiedById($authorId) ? verifiedBadge() : '' ?><?php else: ?>u/<?= e($post['author_name'] ?? 'Anonymous') ?><?php endif; ?></dd>
-                <dt><?= e(t('post_category')) ?></dt>
-                <dd><a href="<?= e(BASE_URL) ?>index.php?category=<?= e($post['category'] ?? '') ?>">r/<?= e(catName($category, $lang)) ?></a></dd>
-                <dt><?= e(t('post_published_at')) ?></dt>
-                <dd><?= e(formatDate($post['created_at'] ?? '')) ?></dd>
-                <dt><?= e(t('post_likes')) ?></dt>
-                <dd><?= (int)($post['likes'] ?? 0) ?></dd>
-                <dt><?= $lang === 'en' ? 'Views' : 'Просмотры' ?></dt>
-                <dd><?= (int)($post['views'] ?? 0) ?></dd>
-            </dl>
-        </div>
-    </aside>
-</main>
+    </main>
 
 <!-- Modal для редактирования поста -->
 <div id="editPostModal" class="modal-overlay" style="display: none;">

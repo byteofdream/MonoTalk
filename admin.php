@@ -8,6 +8,7 @@ require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/lang.php';
+require_once __DIR__ . '/includes/social_features.php';
 
 requireAuth();
 
@@ -20,7 +21,7 @@ if (empty($currentUser['verified'])) {
 }
 
 $tab = $_GET['tab'] ?? 'stats';
-$allowedTabs = ['stats', 'users', 'posts', 'comments', 'subreddits', 'reports', 'logs'];
+$allowedTabs = ['stats', 'users', 'posts', 'comments', 'subreddits', 'reports', 'logs', 'social'];
 if (!in_array($tab, $allowedTabs, true)) $tab = 'stats';
 
 $users = readData('users.json');
@@ -30,6 +31,22 @@ $subreddits = readData('subreddits.json');
 $reports = readData('reports.json');
 $openReports = array_filter($reports, fn($r) => ($r['status'] ?? 'open') === 'open');
 $logs = readData('moderation_logs.json');
+$dailyEntries = readData('daily_content.json');
+$dailyEntryKeys = [];
+foreach ($dailyEntries as $entry) $dailyEntryKeys[($entry['date'] ?? '') . ':' . ($entry['type'] ?? '')] = true;
+foreach (readData('posts.json') as $socialPost) {
+    $socialType = (string)($socialPost['social_type'] ?? '');
+    $socialDate = (string)($socialPost['social_date'] ?? '');
+    $socialKey = $socialDate . ':' . $socialType;
+    if (!in_array($socialType, ['discussion', 'question'], true) || isset($dailyEntryKeys[$socialKey])) continue;
+    $dailyEntries[] = ['date' => $socialDate, 'type' => $socialType, 'title' => (string)($socialPost['title'] ?? ''), 'prompt' => (string)($socialPost['content'] ?? ''), 'category' => (string)($socialPost['category'] ?? 'discussion'), 'generated' => true];
+    $dailyEntryKeys[$socialKey] = true;
+}
+usort($dailyEntries, static fn($a, $b) => strcmp((string)($a['date'] ?? ''), (string)($b['date'] ?? '')));
+$editDate = trim((string)($_GET['edit_date'] ?? ''));
+$editType = trim((string)($_GET['edit_type'] ?? ''));
+$editDailyEntry = null;
+foreach ($dailyEntries as $entry) if (($entry['date'] ?? '') === $editDate && ($entry['type'] ?? '') === $editType) { $editDailyEntry = $entry; break; }
 $pageTitle = $lang === 'en' ? 'Admin' : 'Админ';
 ?>
 <?php include __DIR__ . '/includes/header.php'; ?>
@@ -45,6 +62,7 @@ $pageTitle = $lang === 'en' ? 'Admin' : 'Админ';
         <a href="admin.php?tab=subreddits" class="settings-tab <?= $tab === 'subreddits' ? 'active' : '' ?>">📂 <?= $lang === 'en' ? 'Subs' : 'Сабы' ?></a>
         <a href="admin.php?tab=reports" class="settings-tab <?= $tab === 'reports' ? 'active' : '' ?>">🚩 <?= $lang === 'en' ? 'Reports' : 'Жалобы' ?><?= count($openReports) > 0 ? ' (' . count($openReports) . ')' : '' ?></a>
         <a href="admin.php?tab=logs" class="settings-tab <?= $tab === 'logs' ? 'active' : '' ?>">📋 <?= $lang === 'en' ? 'Logs' : 'Логи' ?></a>
+        <a href="admin.php?tab=social" class="settings-tab <?= $tab === 'social' ? 'active' : '' ?>">✦ <?= $lang === 'en' ? 'Daily topics' : 'Ежедневные темы' ?></a>
     </div>
 
     <?php if ($tab === 'stats'): ?>
@@ -216,6 +234,40 @@ $pageTitle = $lang === 'en' ? 'Admin' : 'Админ';
         </section>
     <?php endif; ?>
 
+    <?php if ($tab === 'social'): ?>
+        <section class="settings-section admin-social-section">
+            <h2><?= $lang === 'en' ? 'Daily Discussion and Question of the Day' : 'Ежедневное обсуждение и вопрос дня' ?></h2>
+            <p class="category-help"><?= $lang === 'en' ? 'Create or schedule a topic. Daily threads use MonoTalk’s existing post and comment system.' : 'Создавайте темы заранее или редактируйте их. Обсуждения используют существующую систему публикаций и комментариев MonoTalk.' ?></p>
+            <form id="adminSocialForm" class="admin-social-form" data-endpoint="<?= e(BASE_URL) ?>api/admin_daily_content.php">
+                <input type="hidden" name="_csrf" value="<?= e(csrfToken()) ?>">
+                <div class="admin-social-grid">
+                    <div class="form-group"><label for="socialDate"><?= $lang === 'en' ? 'Date' : 'Дата' ?></label><input id="socialDate" type="date" name="date" required value="<?= e($editDailyEntry['date'] ?? date('Y-m-d')) ?>"></div>
+                    <div class="form-group"><label for="socialType"><?= $lang === 'en' ? 'Topic type' : 'Тип темы' ?></label><select id="socialType" name="type"><option value="discussion" <?= ($editDailyEntry['type'] ?? $editType) === 'discussion' ? 'selected' : '' ?>><?= $lang === 'en' ? 'Daily Discussion' : 'Ежедневное обсуждение' ?></option><option value="question" <?= ($editDailyEntry['type'] ?? $editType) === 'question' ? 'selected' : '' ?>><?= $lang === 'en' ? 'Question of the Day' : 'Вопрос дня' ?></option></select></div>
+                    <div class="form-group"><label for="socialCategory"><?= $lang === 'en' ? 'Subreddit' : 'Сабреддит' ?></label><select id="socialCategory" name="category" required><?php foreach ($subreddits as $sub): ?><option value="<?= e($sub['id']) ?>" <?= ($editDailyEntry['category'] ?? 'discussion') === $sub['id'] ? 'selected' : '' ?>><?= e($sub['emoji'] ?? '') ?> <?= e(catName($sub, $lang)) ?></option><?php endforeach; ?></select></div>
+                </div>
+                <div class="form-group"><label for="socialTitle"><?= $lang === 'en' ? 'Title' : 'Заголовок' ?></label><input id="socialTitle" type="text" name="title" minlength="3" maxlength="160" required value="<?= e($editDailyEntry['title'] ?? '') ?>"></div>
+                <div class="form-group"><label for="socialPrompt"><?= $lang === 'en' ? 'Discussion prompt' : 'Текст темы' ?></label><textarea id="socialPrompt" name="prompt" minlength="5" maxlength="2000" rows="4" required><?= e($editDailyEntry['prompt'] ?? '') ?></textarea></div>
+                <button type="submit" class="btn-primary" id="socialSaveButton"><?= $editDailyEntry ? ($lang === 'en' ? 'Save changes' : 'Сохранить изменения') : ($lang === 'en' ? 'Save topic' : 'Сохранить тему') ?></button>
+                <?php if ($editDailyEntry): ?><a class="btn-secondary" href="admin.php?tab=social"><?= $lang === 'en' ? 'Create another' : 'Создать другую' ?></a><?php endif; ?>
+                <p class="admin-social-status" id="socialAdminStatus" role="status" hidden></p>
+            </form>
+        </section>
+        <section class="settings-section">
+            <h2><?= $lang === 'en' ? 'Scheduled topics and archive' : 'Расписание и архив' ?></h2>
+            <?php if (!$dailyEntries): ?><p class="empty-state"><?= $lang === 'en' ? 'No custom topics scheduled. Automatic daily topics will continue to appear.' : 'Пользовательских тем пока нет. Ежедневные темы создаются автоматически.' ?></p><?php else: ?>
+                <div class="admin-social-list">
+                    <?php foreach (array_reverse($dailyEntries) as $entry): ?>
+                        <article class="admin-social-item">
+                            <div><span class="daily-topic-badge"><?= ($entry['type'] ?? '') === 'question' ? ($lang === 'en' ? 'QUESTION' : 'ВОПРОС') : ($lang === 'en' ? 'DISCUSSION' : 'ОБСУЖДЕНИЕ') ?></span><strong><?= e($entry['date'] ?? '') ?> · <?= e($entry['title'] ?? '') ?></strong><p><?= e(mb_substr((string)($entry['prompt'] ?? ''), 0, 140)) ?></p></div>
+                            <div class="admin-social-actions"><a class="btn-secondary" href="admin.php?tab=social&amp;edit_date=<?= e(urlencode($entry['date'] ?? '')) ?>&amp;edit_type=<?= e(urlencode($entry['type'] ?? '')) ?>"><?= $lang === 'en' ? 'Edit' : 'Изменить' ?></a><?php if (($entry['date'] ?? '') > date('Y-m-d')): ?><button type="button" class="btn-secondary" data-delete-daily data-date="<?= e($entry['date']) ?>" data-type="<?= e($entry['type']) ?>"><?= $lang === 'en' ? 'Remove' : 'Удалить' ?></button><?php endif; ?></div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+            <a href="daily.php" class="daily-archive-link"><?= $lang === 'en' ? 'Open public archive' : 'Открыть публичный архив' ?> →</a>
+        </section>
+    <?php endif; ?>
+
     <?php if ($tab === 'logs'): ?>
         <section class="settings-section">
             <h2>Логи модерации</h2>
@@ -291,4 +343,5 @@ $pageTitle = $lang === 'en' ? 'Admin' : 'Админ';
 })();
 </script>
 
+<?php if ($tab === 'social'): ?><script src="<?= e(BASE_URL) ?>assets/admin-social.js?v=<?= (int)@filemtime(__DIR__ . '/assets/admin-social.js') ?>"></script><?php endif; ?>
 <?php include __DIR__ . '/includes/footer.php'; ?>

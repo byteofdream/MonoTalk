@@ -31,7 +31,7 @@ $pageTitle = $query ? t('search_title') . ': ' . $query : t('search_title');
 ?>
 <?php include __DIR__ . '/includes/header.php'; ?>
 
-<main class="main-layout search-page">
+<main class="main-layout main-layout--single search-page">
     <div class="content-area">
         <div class="search-header">
             <h1><?= e(t('search_title')) ?></h1>
@@ -184,27 +184,6 @@ $pageTitle = $query ? t('search_title') . ': ' . $query : t('search_title');
         <?php endif; ?>
     </div>
 
-    <aside class="sidebar">
-        <div class="sidebar-card">
-            <h3>Советы по поиску</h3>
-            <ul class="search-tips">
-                <li>Используйте ключевые слова</li>
-                <li>Попробуйте разные формулировки</li>
-                <li>Поиск идёт по заголовку и тексту</li>
-            </ul>
-        </div>
-        <div class="sidebar-card">
-            <h3><?= e(t('sidebar_categories')) ?></h3>
-            <div class="category-list">
-                <?php foreach ($subreddits as $cat): ?>
-                    <a href="<?= e(BASE_URL) ?>index.php?category=<?= e($cat['id']) ?>" class="category-item">
-                        <span class="cat-emoji"><?= e($cat['emoji'] ?? '') ?></span>
-                        <span class="cat-name">r/<?= e(catName($cat, $lang)) ?></span>
-                    </a>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </aside>
-</main>
+    </main>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

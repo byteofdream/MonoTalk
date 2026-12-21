@@ -8,8 +8,10 @@ require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/lang.php';
+require_once __DIR__ . '/includes/poll_widget.php';
 
 $lang = getLang();
+$dailySocial = ensureDailySocialPosts($lang);
 $pageTitle = t('nav_home');
 $category = $_GET['category'] ?? '';
 $sort = $_GET['sort'] ?? 'hot';
@@ -23,7 +25,7 @@ $excerptLength = 500;
 ?>
 <?php include __DIR__ . '/includes/header.php'; ?>
 
-<main class="main-layout">
+<main class="main-layout main-layout--single main-layout--feed">
     <div class="content-area">
         <?php if ($flash = getFlash()): ?>
             <div class="flash flash-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
@@ -101,6 +103,22 @@ $excerptLength = 500;
             </div>
         <?php endif; ?>
 
+        <?php if (!empty($dailySocial['question'])): $questionPost = $dailySocial['question']; ?>
+            <section class="question-day-card">
+                <div class="question-day-copy">
+                    <span class="question-day-label"><?= $lang === 'en' ? 'QUESTION OF THE DAY' : 'ВОПРОС ДНЯ' ?></span>
+                    <h2><?= e($questionPost['title']) ?></h2>
+                    <p><?= e($questionPost['content']) ?></p>
+                    <div class="question-day-meta"><?= e(date('d.m.Y', strtotime($questionPost['social_date'] ?? 'now'))) ?> · <?= (int)($questionPost['comments_count'] ?? 0) ?> <?= $lang === 'en' ? 'replies' : 'ответов' ?></div>
+                </div>
+                <div class="question-day-actions">
+                    <a class="btn-primary question-day-link" href="<?= e(BASE_URL) ?>post.php?id=<?= (int)$questionPost['id'] ?>#comments"><?= $lang === 'en' ? 'Answer today’s question' : 'Ответить на вопрос' ?></a>
+                    <?php if (!empty($dailySocial['discussion'])): ?><a class="btn-secondary" href="<?= e(BASE_URL) ?>post.php?id=<?= (int)$dailySocial['discussion']['id'] ?>#comments"><?= $lang === 'en' ? 'Daily Discussion' : 'Ежедневное обсуждение' ?></a><?php endif; ?>
+                </div>
+            </section>
+            <a class="daily-archive-link" href="<?= e(BASE_URL) ?>daily.php"><?= $lang === 'en' ? 'Daily discussions and question archive' : 'Архив ежедневных обсуждений и вопросов' ?> →</a>
+        <?php endif; ?>
+
         <div class="posts-feed">
             <?php foreach ($posts as $i => $post): ?>
                 <?php
@@ -131,6 +149,7 @@ $excerptLength = 500;
                                 <span class="read-more"><?= e(t('read_more')) ?></span>
                             <?php endif; ?>
                         </a>
+                        <?php if (!empty($post['poll'])) renderPollWidget($post, (int)($currentUser['id'] ?? 0), $lang); ?>
                         <div class="post-meta-line">
                             <?= e(t('post_published')) ?> <?php if ((int)($post['author_id'] ?? 0) > 0): $authorId = (int)($post['author_id'] ?? 0); ?><a href="<?= e(BASE_URL) ?>profile.php?user=<?= e($post['author_name'] ?? '') ?>"><strong>u/<?= e($post['author_name'] ?? '') ?></strong><?= isUserVerifiedById($authorId) ? verifiedBadge() : '' ?></a><?php else: ?><strong>u/<?= e($post['author_name'] ?? 'Anonymous') ?></strong><?php endif; ?>
                             · <?= e(formatDate($post['created_at'] ?? '')) ?>
@@ -157,58 +176,6 @@ $excerptLength = 500;
         <?php endif; ?>
     </div>
 
-    <aside class="sidebar">
-        <div class="sidebar-card">
-            <div class="sidebar-header">
-                <h3>r/MonoTalk</h3>
-                <p><?= e(t('sidebar_welcome')) ?></p>
-            </div>
-            <?php if (isLoggedIn()): ?>
-                <a href="<?= e(BASE_URL) ?>create.php" class="btn-primary btn-block sidebar-btn"><?= e(t('nav_create')) ?></a>
-                <a href="<?= e(BASE_URL) ?>create_subreddit.php" class="btn-secondary btn-block sidebar-btn sidebar-subreddit-btn"><?= e(t('nav_create_subreddit')) ?></a>
-            <?php else: ?>
-                <a href="<?= e(BASE_URL) ?>register.php" class="btn-primary btn-block sidebar-btn"><?= e(t('sidebar_join')) ?></a>
-            <?php endif; ?>
-        </div>
-
-        <div class="sidebar-card">
-            <h3><?= e(t('sidebar_subs')) ?></h3>
-            <input type="text" id="subredditSearch" class="sidebar-search-input" placeholder="<?= e(t('search'))?>">
-            <div class="category-list" id="categoryList">
-                <?php foreach ($subreddits as $cat): ?>
-                    <a href="index.php?category=<?= e($cat['id']) ?>" class="category-item <?= $category === $cat['id'] ? 'active' : '' ?>" data-name="<?= e(mb_strtolower(catName($cat, $lang))) ?>">
-                        <span class="cat-emoji"><?= e($cat['emoji'] ?? '') ?></span>
-                        <span class="cat-copy">
-                            <span class="cat-name">r/<?= e(catName($cat, $lang)) ?></span>
-                        </span>
-                    </a>
-                <?php endforeach; ?>
-                <a href="index.php?category=" class="category-item"><?= e(t('sidebar_reset')) ?></a>
-            </div>
-        </div>
-
-        <div class="sidebar-card">
-            <h3><?= e(t('sidebar_rules')) ?></h3>
-            <ol class="rules-list">
-                <li><?= e(t('rule1')) ?></li>
-                <li><?= e(t('rule2')) ?></li>
-                <li><?= e(t('rule3')) ?></li>
-                <li><?= e(t('rule4')) ?></li>
-            </ol>
-            <a href="<?= e(BASE_URL) ?>rules.php" class="btn-rules-link"><?= e(t('btn_all_rules')) ?></a>
-        </div>
-
-
-        <div class="sidebar-card">
-            <h3><?= e(t('support_title')) ?></h3>
-            <p style="margin-bottom: 15px;"><?= e(t('support_text')) ?></p>
-            <a href="<?= e(BASE_URL) ?>donate.php" class="btn-primary btn-block sidebar-btn"><?= e(t('support_btn')) ?></a>
-        </div>
-
-        <div class="sidebar-card sidebar-footer">
-            <p>MonoTalk © <?= date('Y') ?></p>
-        </div>
-    </aside>
-</main>
+    </main>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

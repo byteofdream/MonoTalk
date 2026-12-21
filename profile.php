@@ -19,13 +19,12 @@ $requestedUser = trim($_GET['user'] ?? $_GET['username'] ?? '');
 $currentUser = isLoggedIn() ? getCurrentUser() : null;
 
 if ($requestedUser !== '') {
-    // Смотрим чужой профиль
+    // Смотрим чужой профиль (или свой по прямой ссылке)
     $user = getUserByUsername($requestedUser);
     if (!$user) {
         header('Location: ' . BASE_URL . '404.php');
         exit;
     }
-    $isOwnProfile = false;
 } else {
     // Свой профиль — нужна авторизация
     if (!isLoggedIn()) {
@@ -33,8 +32,9 @@ if ($requestedUser !== '') {
         exit;
     }
     $user = $currentUser;
-    $isOwnProfile = true;
 }
+
+$isOwnProfile = $currentUser !== null && (int)$currentUser['id'] === (int)$user['id'];
 
 $userId = (int)$user['id'];
 
@@ -111,6 +111,17 @@ $pageTitle = $user['username'];
                     <?php endif; ?>
                 </div>
                 <p class="profile-date"><?= e(t('profile_since')) ?> <?= e(date('d.m.Y', strtotime($user['created_at'] ?? 'now'))) ?></p>
+
+                <?php if ($isOwnProfile): ?>
+                    <a class="profile-weekly-link" href="<?= e(BASE_URL) ?>weekly_recap.php"><?= monoIcon('spark') ?><span><?= $lang === 'en' ? 'Weekly Recap' : 'Итоги недели' ?></span></a>
+                <?php endif; ?>
+
+                <?php if (!$isOwnProfile && $currentUser): ?>
+                    <a class="profile-message-btn" href="<?= e(BASE_URL) ?>messages.php?user=<?= e(urlencode((string)$user['username'])) ?>">
+                        <?= monoIcon('send') ?>
+                        <span><?= e(t('profile_message')) ?></span>
+                    </a>
+                <?php endif; ?>
 
                 <?php
                 $displayName = trim((string)($user['display_name'] ?? ''));

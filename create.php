@@ -66,6 +66,34 @@ $subreddits = getSubreddits();
                     <?= e(t('create_image_flow_help')) ?>
                 </p>
             </div>
+            <section class="poll-editor">
+                <label class="checkbox-label poll-enable-row">
+                    <input type="checkbox" name="poll_enabled" value="1" data-poll-toggle>
+                    <?= $lang === 'en' ? 'Add a poll to this post' : 'Добавить голосование к публикации' ?>
+                </label>
+                <div class="poll-editor-fields" data-poll-fields hidden>
+                    <div class="form-group">
+                        <label for="poll_title"><?= $lang === 'en' ? 'Poll question' : 'Вопрос голосования' ?> *</label>
+                        <input type="text" id="poll_title" name="poll_title" maxlength="180" data-poll-required disabled>
+                    </div>
+                    <div class="form-group">
+                        <label><?= $lang === 'en' ? 'Answer options' : 'Варианты ответа' ?> (<?= $lang === 'en' ? 'at least 2' : 'минимум 2' ?>)</label>
+                        <div class="poll-option-editor-list" data-poll-option-list>
+                            <input type="text" name="poll_options[]" maxlength="100" placeholder="<?= $lang === 'en' ? 'Option 1' : 'Вариант 1' ?>" data-poll-required disabled>
+                            <input type="text" name="poll_options[]" maxlength="100" placeholder="<?= $lang === 'en' ? 'Option 2' : 'Вариант 2' ?>" data-poll-required disabled>
+                        </div>
+                        <button type="button" class="btn-secondary poll-add-option" data-poll-add disabled><?= $lang === 'en' ? 'Add option' : 'Добавить вариант' ?></button>
+                    </div>
+                    <div class="poll-settings-row">
+                        <label class="checkbox-label"><input type="checkbox" name="poll_allow_multiple" value="1" disabled> <?= $lang === 'en' ? 'Allow multiple choices' : 'Разрешить несколько вариантов' ?></label>
+                        <label class="checkbox-label"><input type="checkbox" name="poll_allow_change" value="1" disabled> <?= $lang === 'en' ? 'Allow changing vote' : 'Разрешить менять голос' ?></label>
+                    </div>
+                    <div class="form-group poll-end-field">
+                        <label for="poll_ends_at"><?= $lang === 'en' ? 'Voting end time (optional)' : 'Время окончания (необязательно)' ?></label>
+                        <input type="datetime-local" id="poll_ends_at" name="poll_ends_at" disabled>
+                    </div>
+                </div>
+            </section>
             <div class="form-group">
                 <label for="post_image"><?= $lang === 'en' ? 'Image (optional)' : 'Картинка (необязательно)' ?></label>
                 <input type="file" id="post_image" name="image" accept="image/*">
