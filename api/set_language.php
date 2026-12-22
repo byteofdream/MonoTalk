@@ -5,7 +5,7 @@
 
 require_once __DIR__ . '/../includes/config.php';
 
-$allowed = ['ru', 'en'];
+$allowed = ['ru', 'en', 'ro'];
 $lang = $_POST['lang'] ?? $_GET['lang'] ?? '';
 
 if (in_array($lang, $allowed, true)) {
