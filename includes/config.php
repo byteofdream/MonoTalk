@@ -86,3 +86,5 @@ function getJsonBody(): array {
     $decoded = json_decode($raw, true);
     return is_array($decoded) ? $decoded : [];
 }
+
+require_once __DIR__ . '/lang.php';

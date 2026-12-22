@@ -17,8 +17,10 @@ function getDefaultSubreddits(): array {
             'id' => 'games',
             'name' => 'Игры',
             'name_en' => 'Games',
+            'name_ro' => 'Jocuri',
             'emoji' => '🎮',
             'description' => 'Обсуждение игр, новинок и любимых тайтлов.',
+            'description_ro' => 'Discuții despre jocuri, noutăți și titlurile preferate.',
             'created_by' => 0,
             'created_at' => $createdAt,
         ],
@@ -26,8 +28,10 @@ function getDefaultSubreddits(): array {
             'id' => 'programming',
             'name' => 'Программирование',
             'name_en' => 'Programming',
+            'name_ro' => 'Programare',
             'emoji' => '💻',
             'description' => 'Код, технологии, архитектура и жизнь разработчика.',
+            'description_ro' => 'Cod, tehnologii, arhitectură și viața de dezvoltator.',
             'created_by' => 0,
             'created_at' => $createdAt,
         ],
@@ -35,8 +39,10 @@ function getDefaultSubreddits(): array {
             'id' => 'memes',
             'name' => 'Мемы',
             'name_en' => 'Memes',
+            'name_ro' => 'Meme-uri',
             'emoji' => '😂',
             'description' => 'Шутки, мемы и всё, что помогает пережить дедлайны.',
+            'description_ro' => 'Glume, meme-uri și tot ce te ajută să treci peste termenele limită.',
             'created_by' => 0,
             'created_at' => $createdAt,
         ],
@@ -44,8 +50,10 @@ function getDefaultSubreddits(): array {
             'id' => 'discussion',
             'name' => 'Обсуждения',
             'name_en' => 'Discussion',
+            'name_ro' => 'Discuții',
             'emoji' => '💬',
             'description' => 'Свободное общение на любые темы.',
+            'description_ro' => 'Conversații libere pe orice temă.',
             'created_by' => 0,
             'created_at' => $createdAt,
         ],
@@ -53,8 +61,10 @@ function getDefaultSubreddits(): array {
             'id' => 'news',
             'name' => 'Новости',
             'name_en' => 'News',
+            'name_ro' => 'Știri',
             'emoji' => '📰',
             'description' => 'Важные новости сообщества и мира вокруг.',
+            'description_ro' => 'Noutăți importante din comunitate și din lumea din jur.',
             'created_by' => 0,
             'created_at' => $createdAt,
         ],
@@ -112,8 +122,10 @@ function getSubreddits(): array {
             'id' => $cat['id'] ?? '',
             'name' => $cat['name'] ?? ($cat['name_en'] ?? ''),
             'name_en' => $cat['name_en'] ?? ($cat['name'] ?? ''),
+            'name_ro' => $cat['name_ro'] ?? ($cat['name_en'] ?? ($cat['name'] ?? '')),
             'emoji' => $cat['emoji'] ?? '',
             'description' => $cat['description'] ?? '',
+            'description_ro' => $cat['description_ro'] ?? ($cat['description'] ?? ''),
             'created_by' => $cat['created_by'] ?? 0,
             'created_at' => $cat['created_at'] ?? date('Y-m-d H:i:s'),
         ];
@@ -590,15 +602,16 @@ function renderUserStatusBadgeById(int $userId, string $className = 'user-status
 function attachPostApiFields(array $post, ?int $currentUserId = null): array {
     $authorId = (int)($post['author_id'] ?? 0);
     $author = $authorId > 0 ? getUserById($authorId) : null;
+    $anonymousName = pickLang('Anonymous', 'Anonymous', 'Anonim');
 
     if ($author) {
-        $post['author_name'] = $post['author_name'] ?? ($author['username'] ?? 'Anonymous');
+        $post['author_name'] = $post['author_name'] ?? ($author['username'] ?? $anonymousName);
         $post['author_avatar'] = $author['avatar'] ?? '';
         $post['author_info'] = getPublicUserInfo($author);
     } else {
         $post['author_avatar'] = '';
         $post['author_info'] = null;
-        $post['author_name'] = $post['author_name'] ?? 'Anonymous';
+        $post['author_name'] = $post['author_name'] ?? $anonymousName;
     }
 
     $subreddit = getSubredditById((string)($post['category'] ?? ''));
@@ -621,15 +634,16 @@ function attachPostApiFields(array $post, ?int $currentUserId = null): array {
 function attachCommentApiFields(array $comment, ?int $currentUserId = null): array {
     $authorId = (int)($comment['author_id'] ?? 0);
     $author = $authorId > 0 ? getUserById($authorId) : null;
+    $anonymousName = pickLang('Anonymous', 'Anonymous', 'Anonim');
 
     if ($author) {
-        $comment['author_name'] = $comment['author_name'] ?? ($author['username'] ?? 'Anonymous');
+        $comment['author_name'] = $comment['author_name'] ?? ($author['username'] ?? $anonymousName);
         $comment['author_avatar'] = $author['avatar'] ?? '';
         $comment['author_info'] = getPublicUserInfo($author);
     } else {
         $comment['author_avatar'] = '';
         $comment['author_info'] = null;
-        $comment['author_name'] = $comment['author_name'] ?? 'Anonymous';
+        $comment['author_name'] = $comment['author_name'] ?? $anonymousName;
     }
 
     $comment['liked_by_me'] = $currentUserId ? hasUserLiked($currentUserId, 'comment', (int)($comment['id'] ?? 0)) : false;
@@ -644,10 +658,10 @@ function formatDate(string $date): string {
     $ts = strtotime($date);
     $diff = time() - $ts;
     
-    if ($diff < 60) return 'только что';
-    if ($diff < 3600) return floor($diff / 60) . ' мин. назад';
-    if ($diff < 86400) return floor($diff / 3600) . ' ч. назад';
-    if ($diff < 604800) return floor($diff / 86400) . ' дн. назад';
+    if ($diff < 60) return pickLang('только что', 'только что', 'chiar acum');
+    if ($diff < 3600) return floor($diff / 60) . ' ' . pickLang('мин. назад', 'мин. назад', 'min. în urmă');
+    if ($diff < 86400) return floor($diff / 3600) . ' ' . pickLang('ч. назад', 'ч. назад', 'ore în urmă');
+    if ($diff < 604800) return floor($diff / 86400) . ' ' . pickLang('дн. назад', 'дн. назад', 'zile în urmă');
     
     return date('d.m.Y H:i', $ts);
 }
@@ -861,6 +875,10 @@ function searchSubreddits(string $query, string $lang = 'ru'): array {
         $nameKey = $lang === 'en' ? 'name_en' : 'name';
         $name = mb_strtolower($sub[$nameKey] ?? '');
         $description = mb_strtolower($sub['description'] ?? '');
+        if ($lang === 'ro') {
+            $name = mb_strtolower($sub['name_ro'] ?? $sub['name_en'] ?? $sub['name'] ?? '');
+            $description = mb_strtolower($sub['description_ro'] ?? $sub['description'] ?? '');
+        }
         
         if (mb_strpos($name, $query) !== false || mb_strpos($description, $query) !== false) {
             $results[] = $sub;

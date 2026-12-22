@@ -19,7 +19,7 @@ $sidebarUnreadMessages = $headerUser ? getUnreadMessagesCount((int)$headerUser['
 enforceMaintenance();
 ?>
 <!DOCTYPE html>
-<html lang="<?= $currentLang === 'en' ? 'en' : 'ru' ?>" data-theme="<?= e($currentTheme) ?>">
+<html lang="<?= e($currentLang) ?>" data-theme="<?= e($currentTheme) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,13 +59,13 @@ if (($_COOKIE['opt_hide_images'] ?? '0') === '1') $bodyClasses[] = 'hide-images'
                 <img src="<?= e(BASE_URL) ?>assets/icons/brand-white.svg" alt="" class="logo-mark logo-mark--dark">
                 <span class="logo-text">
                     <span>MonoTalk</span>
-                    <span class="logo-holiday">Happy New Year</span>
+                    <span class="logo-holiday"><?= e(t('logo_holiday')) ?></span>
                 </span>
             </a>
         </div>
         <form class="nav-search" action="<?= e(BASE_URL) ?>search.php" method="get">
             <input type="search" name="q" placeholder="<?= e(t('nav_search_placeholder')) ?>" minlength="2" class="nav-search-input">
-            <button type="submit" class="nav-search-btn" title="<?= e(t('nav_search_placeholder')) ?>" aria-label="Search">
+            <button type="submit" class="nav-search-btn" title="<?= e(t('nav_search_placeholder')) ?>" aria-label="<?= e(t('search')) ?>">
                 <img src="<?= e(BASE_URL) ?>assets/icons/search.svg" alt="" class="nav-search-icon nav-search-icon--light">
                 <img src="<?= e(BASE_URL) ?>assets/icons/search-white.svg" alt="" class="nav-search-icon nav-search-icon--dark">
             </button>
@@ -105,10 +105,11 @@ if (($_COOKIE['opt_hide_images'] ?? '0') === '1') $bodyClasses[] = 'hide-images'
                 </div>
             <?php endif; ?>
             <div class="lang-switcher">
-                <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Язык / Language">🌐 <?= $currentLang === 'en' ? 'EN' : 'RU' ?></button>
+                <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" title="<?= e(t('lang_switch_title')) ?>"><span class="lang-flag" aria-hidden="true"><?php if ($currentLang === 'en'): ?>&#x1F1EC;&#x1F1E7;<?php elseif ($currentLang === 'ro'): ?>&#x1F1F7;&#x1F1F4;<?php else: ?>&#x1F1F7;&#x1F1FA;<?php endif; ?></span><?= e(strtoupper($currentLang)) ?></button>
                 <div class="lang-dropdown">
-                    <a href="<?= e(BASE_URL) ?>api/set_language.php?lang=ru&amp;redirect=<?= e(urlencode($currentUrl)) ?>"><?= e(t('lang_ru')) ?></a>
-                    <a href="<?= e(BASE_URL) ?>api/set_language.php?lang=en&amp;redirect=<?= e(urlencode($currentUrl)) ?>"><?= e(t('lang_en')) ?></a>
+                    <a href="<?= e(BASE_URL) ?>api/set_language.php?lang=ru&amp;redirect=<?= e(urlencode($currentUrl)) ?>"><span class="lang-flag" aria-hidden="true">&#x1F1F7;&#x1F1FA;</span><?= e(t('lang_ru')) ?></a>
+                    <a href="<?= e(BASE_URL) ?>api/set_language.php?lang=en&amp;redirect=<?= e(urlencode($currentUrl)) ?>"><span class="lang-flag" aria-hidden="true">&#x1F1EC;&#x1F1E7;</span><?= e(t('lang_en')) ?></a>
+                    <a href="<?= e(BASE_URL) ?>api/set_language.php?lang=ro&amp;redirect=<?= e(urlencode($currentUrl)) ?>"><span class="lang-flag" aria-hidden="true">&#x1F1F7;&#x1F1F4;</span><?= e(t('lang_ro')) ?></a>
                 </div>
             </div>
             <?php if ($headerUser): ?>
@@ -129,7 +130,7 @@ if (($_COOKIE['opt_hide_images'] ?? '0') === '1') $bodyClasses[] = 'hide-images'
                     <div class="dropdown-menu">
                         <a href="<?= e(BASE_URL) ?>profile.php"><?= e(t('nav_profile')) ?></a>
                         <a href="<?= e(BASE_URL) ?>messages.php"><?= e(t('sidebar_messages')) ?></a>
-                        <a href="<?= e(BASE_URL) ?>portal.php">Portal</a>
+                        <a href="<?= e(BASE_URL) ?>portal.php"><?= e(t('portal_title')) ?></a>
                         <a href="<?= e(BASE_URL) ?>api/logout.php"><?= e(t('nav_logout')) ?></a>
                     </div>
                 </div>
@@ -194,7 +195,7 @@ if (($_COOKIE['opt_hide_images'] ?? '0') === '1') $bodyClasses[] = 'hide-images'
 
                 <a class="mt-sidebar-link" href="<?= e(BASE_URL) ?>portal.php">
                     <?= monoIcon('apps') ?>
-                    <span>Portal</span>
+                    <span><?= e(t('portal_title')) ?></span>
                 </a>
                 <a class="mt-sidebar-link" href="<?= e(BASE_URL) ?>messages.php" data-message-link>
                     <?= monoIcon('send') ?>
@@ -239,6 +240,11 @@ if (($_COOKIE['opt_hide_images'] ?? '0') === '1') $bodyClasses[] = 'hide-images'
         </div>
 
         <div class="mt-sidebar-footer">
-            <span>MonoTalk © <?= date('Y') ?></span>
+            <span><?= e(t('site_copyright')) ?></span>
+            <nav class="mt-sidebar-legal" aria-label="<?= e(t('sidebar_legal_aria')) ?>">
+                <a href="<?= e(BASE_URL) ?>terms.php"><?= e(t('sidebar_legal_terms')) ?></a>
+                <a href="<?= e(BASE_URL) ?>copyright.php"><?= e(t('sidebar_legal_copyright')) ?></a>
+                <a href="<?= e(BASE_URL) ?>privacy.php"><?= e(t('sidebar_legal_privacy')) ?></a>
+            </nav>
         </div>
     </aside>

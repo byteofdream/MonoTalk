@@ -58,12 +58,18 @@ function getAchievementById(string $achievementId): ?array {
 
 function getAchievementTitle(array $achievement): string {
     $lang = getLang();
+    if ($lang === 'ro') {
+        return (string)($achievement['title_ro'] ?? $achievement['title_en'] ?? $achievement['title_ru'] ?? '');
+    }
     $key = $lang === 'en' ? 'title_en' : 'title_ru';
     return (string)($achievement[$key] ?? $achievement['title_ru'] ?? $achievement['title_en'] ?? '');
 }
 
 function getAchievementDesc(array $achievement): string {
     $lang = getLang();
+    if ($lang === 'ro') {
+        return (string)($achievement['desc_ro'] ?? $achievement['desc_en'] ?? $achievement['desc_ru'] ?? '');
+    }
     $key = $lang === 'en' ? 'desc_en' : 'desc_ru';
     return (string)($achievement[$key] ?? $achievement['desc_ru'] ?? $achievement['desc_en'] ?? '');
 }

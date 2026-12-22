@@ -1,9 +1,10 @@
     <footer class="footer">
-        <p>MonoTalk c <?= date('Y') ?></p>
+        <p><?= e(t('site_copyright')) ?></p>
     </footer>
-    <?php
+<?php
+require_once __DIR__ . '/year_review.php';
     $footerScript = basename((string)($_SERVER['SCRIPT_NAME'] ?? ''));
-    if (!empty($headerUser) && $footerScript !== 'year_review.php'):
+    if (!empty($headerUser) && $footerScript !== 'year_review.php' && isYearReviewAvailable()):
     ?>
     <aside class="year-reminder" id="yearReminder" aria-label="<?= e(t('yr_reminder_aria')) ?>" hidden>
         <button type="button" class="year-reminder-close" id="yearReminderClose" aria-label="<?= e(t('yr_reminder_close')) ?>">&times;</button>

@@ -7,6 +7,11 @@
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/functions.php';
 
+/** Year reviews are available from January 1 through January 7 (site timezone). */
+function isYearReviewAvailable(): bool {
+    return date('n') === '1' && (int)date('j') <= 7;
+}
+
 /**
  * Извлекает год из даты вида "Y-m-d H:i:s" (или другой parseable-строки).
  */
@@ -41,7 +46,7 @@ function yearReviewDayFromDate($date): string {
  * Годы, за которые у пользователя есть активность (плюс текущий год).
  */
 function getUserYearReviewYears(int $userId, array $user = []): array {
-    $years = [(int)date('Y') => true];
+    $years = [((int)date('Y') - (isYearReviewAvailable() ? 1 : 0)) => true];
 
     foreach (readData('posts.json') as $post) {
         if ((int)($post['author_id'] ?? 0) === $userId) {

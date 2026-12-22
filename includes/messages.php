@@ -488,7 +488,7 @@ function formatMessageTimestamp(?string $timestamp, string $lang = 'ru'): string
         return date('H:i', $ts);
     }
     if (date('Y-m-d', $ts) === date('Y-m-d', strtotime('-1 day', $now))) {
-        return ($lang === 'en' ? 'Yesterday' : 'Вчера');
+        return $lang === 'en' ? 'Yesterday' : ($lang === 'ro' ? 'Ieri' : 'Вчера');
     }
     if (date('Y', $ts) === date('Y', $now)) {
         return date('d.m', $ts);
@@ -514,7 +514,7 @@ function formatMessageDateTime(?string $timestamp, string $lang = 'ru'): string 
         return date('H:i', $ts);
     }
     if (date('Y-m-d', $ts) === date('Y-m-d', strtotime('-1 day', $now))) {
-        return ($lang === 'en' ? 'Yesterday ' : 'Вчера ') . date('H:i', $ts);
+        return ($lang === 'en' ? 'Yesterday ' : ($lang === 'ro' ? 'Ieri ' : 'Вчера ')) . date('H:i', $ts);
     }
     if (date('Y', $ts) === date('Y', $now)) {
         return date('d.m H:i', $ts);

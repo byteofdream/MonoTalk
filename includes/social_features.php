@@ -59,7 +59,27 @@ function socialDefaultTopics(string $date, string $lang): array {
             ['Вопрос дня', 'Что нового вы надеетесь попробовать на следующей неделе?'],
         ],
     ];
-    $bank = $lang === 'ru' ? $ru : $en;
+    $ro = [
+        'discussion' => [
+            ['Discuția zilnică', 'Ce ți-a stat în minte astăzi? Povestește-ne despre o mică reușită, o idee nouă sau orice subiect despre care ai vrea să vorbim.'],
+            ['La ce lucrezi?', 'Spune comunității ce înveți, ce creezi sau ce speri să termini.'],
+            ['Cum mai ești?', 'Cum merge săptămâna ta? Ce te-a surprins în ultima vreme?'],
+            ['Ce îți place în ultima vreme?', 'Recomandă un joc, o piesă, o carte, un proiect sau un moment care ți-a plăcut.'],
+            ['Discuție deschisă', 'Adu o întrebare, o recomandare sau o idee interesantă pentru comunitate.'],
+            ['Mici reușite', 'Care este un lucru mic care ți-a ieșit bine în ultima vreme?'],
+            ['Planuri de weekend', 'Pentru ce ți-ar plăcea să-ți faci timp în weekend?'],
+        ],
+        'question' => [
+            ['Întrebarea zilei', 'Ce abilitate ai vrea să înveți și de ce ți se pare interesantă?'],
+            ['Întrebarea zilei', 'Ce schimbare mică ți-ar face rutina zilnică mai bună?'],
+            ['Întrebarea zilei', 'Despre ce ți-ai schimbat părerea recent?'],
+            ['Întrebarea zilei', 'Dacă ai putea învăța o zi de la cineva, ce ai vrea să înveți?'],
+            ['Întrebarea zilei', 'Ce face ca o comunitate online să ți se pară primitoare?'],
+            ['Întrebarea zilei', 'Ce film, joc sau carte ai vrea să poți descoperi din nou pentru prima dată?'],
+            ['Întrebarea zilei', 'Ce lucru ai spera să încerci săptămâna viitoare?'],
+        ],
+    ];
+    $bank = $lang === 'ru' ? $ru : ($lang === 'ro' ? $ro : $en);
     $day = (int)(new DateTimeImmutable($date))->format('z');
     return [
         'discussion' => ['title' => $bank['discussion'][$day % count($bank['discussion'])][0], 'prompt' => $bank['discussion'][$day % count($bank['discussion'])][1]],
@@ -312,7 +332,7 @@ function getWeeklyRecap(int $userId, string $week = ''): array {
     $activeSubreddit = '';
     if ($subredditActivity) {
         $activeId = (string)array_key_first($subredditActivity);
-        foreach ($subreddits as $sub) if ((string)($sub['id'] ?? '') === $activeId) { $activeSubreddit = (string)($sub['name' . (getLang() === 'en' ? '_en' : '')] ?? $sub['name'] ?? $activeId); break; }
+        foreach ($subreddits as $sub) if ((string)($sub['id'] ?? '') === $activeId) { $suffix = getLang() === 'en' ? '_en' : (getLang() === 'ro' ? '_ro' : ''); $activeSubreddit = (string)($sub['name' . $suffix] ?? $sub['name_en'] ?? $sub['name'] ?? $activeId); break; }
         if ($activeSubreddit === '') $activeSubreddit = $activeId;
     }
     $data = [
