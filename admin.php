@@ -47,38 +47,45 @@ $editDate = trim((string)($_GET['edit_date'] ?? ''));
 $editType = trim((string)($_GET['edit_type'] ?? ''));
 $editDailyEntry = null;
 foreach ($dailyEntries as $entry) if (($entry['date'] ?? '') === $editDate && ($entry['type'] ?? '') === $editType) { $editDailyEntry = $entry; break; }
-$pageTitle = $lang === 'en' ? 'Admin' : 'Админ';
+$pageTitle = pickLang('Админ', 'Admin', 'Admin');
+$maintOnText = pickLang('Включён — посетители видят страницу техработ', 'Enabled — visitors see the maintenance page', 'Activat — vizitatorii văd pagina de mentenanță');
+$maintOffText = pickLang('Выключен — сайт работает как обычно', 'Disabled — the site works as usual', 'Dezactivat — site-ul funcționează normal');
+$maintHintText = pickLang(
+    'При включении все страницы перенаправляются на maintenance.php. Доступ сохраняют только verified-пользователи. Логин и регистрация остаются открытыми.',
+    'When enabled, all pages redirect to maintenance.php. Only verified users keep access. Login and registration stay open.',
+    'Când este activat, toate paginile redirecționează către maintenance.php. Doar utilizatorii verificați păstrează accesul. Conectarea și înregistrarea rămân disponibile.'
+);
 ?>
 <?php include __DIR__ . '/includes/header.php'; ?>
 
 <main class="container settings-page">
-    <h1><?= $lang === 'en' ? 'Admin Panel' : 'Админ-панель' ?></h1>
+    <h1><?= e(pickLang('Админ-панель', 'Admin Panel', 'Panou de administrare')) ?></h1>
 
     <div class="settings-tabs">
-        <a href="admin.php?tab=stats" class="settings-tab <?= $tab === 'stats' ? 'active' : '' ?>">📊 <?= $lang === 'en' ? 'Stats' : 'Статистика' ?></a>
-        <a href="admin.php?tab=users" class="settings-tab <?= $tab === 'users' ? 'active' : '' ?>">👥 <?= $lang === 'en' ? 'Users' : 'Юзеры' ?></a>
-        <a href="admin.php?tab=posts" class="settings-tab <?= $tab === 'posts' ? 'active' : '' ?>">📝 <?= $lang === 'en' ? 'Posts' : 'Посты' ?></a>
-        <a href="admin.php?tab=comments" class="settings-tab <?= $tab === 'comments' ? 'active' : '' ?>">💬 <?= $lang === 'en' ? 'Comments' : 'Комменты' ?></a>
-        <a href="admin.php?tab=subreddits" class="settings-tab <?= $tab === 'subreddits' ? 'active' : '' ?>">📂 <?= $lang === 'en' ? 'Subs' : 'Сабы' ?></a>
-        <a href="admin.php?tab=reports" class="settings-tab <?= $tab === 'reports' ? 'active' : '' ?>">🚩 <?= $lang === 'en' ? 'Reports' : 'Жалобы' ?><?= count($openReports) > 0 ? ' (' . count($openReports) . ')' : '' ?></a>
-        <a href="admin.php?tab=logs" class="settings-tab <?= $tab === 'logs' ? 'active' : '' ?>">📋 <?= $lang === 'en' ? 'Logs' : 'Логи' ?></a>
-        <a href="admin.php?tab=social" class="settings-tab <?= $tab === 'social' ? 'active' : '' ?>">✦ <?= $lang === 'en' ? 'Daily topics' : 'Ежедневные темы' ?></a>
+        <a href="admin.php?tab=stats" class="settings-tab <?= $tab === 'stats' ? 'active' : '' ?>">📊 <?= e(pickLang('Статистика', 'Stats', 'Statistici')) ?></a>
+        <a href="admin.php?tab=users" class="settings-tab <?= $tab === 'users' ? 'active' : '' ?>">👥 <?= e(pickLang('Юзеры', 'Users', 'Utilizatori')) ?></a>
+        <a href="admin.php?tab=posts" class="settings-tab <?= $tab === 'posts' ? 'active' : '' ?>">📝 <?= e(pickLang('Посты', 'Posts', 'Postări')) ?></a>
+        <a href="admin.php?tab=comments" class="settings-tab <?= $tab === 'comments' ? 'active' : '' ?>">💬 <?= e(pickLang('Комменты', 'Comments', 'Comentarii')) ?></a>
+        <a href="admin.php?tab=subreddits" class="settings-tab <?= $tab === 'subreddits' ? 'active' : '' ?>">📂 <?= e(pickLang('Сабы', 'Subs', 'Subreddit-uri')) ?></a>
+        <a href="admin.php?tab=reports" class="settings-tab <?= $tab === 'reports' ? 'active' : '' ?>">🚩 <?= e(pickLang('Жалобы', 'Reports', 'Raportări')) ?><?= count($openReports) > 0 ? ' (' . count($openReports) . ')' : '' ?></a>
+        <a href="admin.php?tab=logs" class="settings-tab <?= $tab === 'logs' ? 'active' : '' ?>">📋 <?= e(pickLang('Логи', 'Logs', 'Jurnale')) ?></a>
+        <a href="admin.php?tab=social" class="settings-tab <?= $tab === 'social' ? 'active' : '' ?>">✦ <?= e(pickLang('Ежедневные темы', 'Daily topics', 'Subiecte zilnice')) ?></a>
     </div>
 
     <?php if ($tab === 'stats'): ?>
         <div class="settings-content">
             <section class="settings-section">
-                <h2><?= $lang === 'en' ? 'Stats' : 'Статистика' ?></h2>
-                <p>👥 Пользователей: <strong><?= count($users) ?></strong></p>
-                <p>📝 Постов: <strong><?= count($posts) ?></strong></p>
-                <p>💬 Комментариев: <strong><?= count($comments) ?></strong></p>
-                <p>📂 Сабреддитов: <strong><?= count($subreddits) ?></strong></p>
-                <p>🚫 Забанено: <strong><?= count(array_filter($users, fn($u) => ($u['status'] ?? 'active') === 'banned')) ?></strong></p>
-                <p>✔ С галочкой: <strong><?= count(array_filter($users, fn($u) => !empty($u['verified']))) ?></strong></p>
+                <h2><?= e(pickLang('Статистика', 'Stats', 'Statistici')) ?></h2>
+                <p>👥 <?= e(pickLang('Пользователей', 'Пользователей', 'Utilizatori')) ?>: <strong><?= count($users) ?></strong></p>
+                <p>📝 <?= e(pickLang('Постов', 'Постов', 'Postări')) ?>: <strong><?= count($posts) ?></strong></p>
+                <p>💬 <?= e(pickLang('Комментариев', 'Комментариев', 'Comentarii')) ?>: <strong><?= count($comments) ?></strong></p>
+                <p>📂 <?= e(pickLang('Сабреддитов', 'Сабреддитов', 'Subreddit-uri')) ?>: <strong><?= count($subreddits) ?></strong></p>
+                <p>🚫 <?= e(pickLang('Забанено', 'Забанено', 'Banați')) ?>: <strong><?= count(array_filter($users, fn($u) => ($u['status'] ?? 'active') === 'banned')) ?></strong></p>
+                <p>✔ <?= e(pickLang('С галочкой', 'С галочкой', 'Cu bifă')) ?>: <strong><?= count(array_filter($users, fn($u) => !empty($u['verified']))) ?></strong></p>
             </section>
 
             <section class="settings-section">
-                <h2>🔧 <?= $lang === 'en' ? 'Maintenance mode' : 'Режим техработ' ?></h2>
+                <h2>🔧 <?= e(pickLang('Режим техработ', 'Maintenance mode', 'Modul de mentenanță')) ?></h2>
                 <div class="maintenance-toggle-row">
                     <label class="switch">
                         <input type="checkbox" id="maintenanceToggle" <?= isMaintenanceEnabled() ? 'checked' : '' ?>>
@@ -86,16 +93,12 @@ $pageTitle = $lang === 'en' ? 'Admin' : 'Админ';
                     </label>
                     <div class="maintenance-toggle-info">
                         <strong id="maintenanceStatusLabel"
-                                data-on-text="<?= e($lang === 'en' ? 'Enabled — visitors see the maintenance page' : 'Включён — посетители видят страницу техработ') ?>"
-                                data-off-text="<?= e($lang === 'en' ? 'Disabled — the site works as usual' : 'Выключен — сайт работает как обычно') ?>">
-                            <?= isMaintenanceEnabled()
-                                ? ($lang === 'en' ? 'Enabled — visitors see the maintenance page' : 'Включён — посетители видят страницу техработ')
-                                : ($lang === 'en' ? 'Disabled — the site works as usual' : 'Выключен — сайт работает как обычно') ?>
+                                data-on-text="<?= e($maintOnText) ?>"
+                                data-off-text="<?= e($maintOffText) ?>">
+                            <?= isMaintenanceEnabled() ? e($maintOnText) : e($maintOffText) ?>
                         </strong>
                         <div class="maintenance-toggle-hint">
-                            <?= $lang === 'en'
-                                ? 'When enabled, all pages redirect to maintenance.php. Only verified users keep access. Login and registration stay open.'
-                                : 'При включении все страницы перенаправляются на maintenance.php. Доступ сохраняют только verified-пользователи. Логин и регистрация остаются открытыми.' ?>
+                            <?= e($maintHintText) ?>
                         </div>
                     </div>
                 </div>
@@ -105,8 +108,8 @@ $pageTitle = $lang === 'en' ? 'Admin' : 'Админ';
 
     <?php if ($tab === 'users'): ?>
         <section class="settings-section">
-            <h2>Пользователи</h2>
-            <input type="text" id="adminUserSearch" class="sidebar-search-input" placeholder="🔍 Поиск по нику..." style="max-width: 320px;">
+            <h2><?= e(pickLang('Пользователи', 'Пользователи', 'Utilizatori')) ?></h2>
+            <input type="text" id="adminUserSearch" class="sidebar-search-input" placeholder="<?= e(pickLang('🔍 Поиск по нику...', '🔍 Поиск по нику...', '🔍 Caută după nume de utilizator...')) ?>" style="max-width: 320px;">
             <div style="display: flex; flex-direction: column; gap: 0.75rem;" id="adminUserList">
                 <?php foreach ($users as $u): ?>
                     <div class="sidebar-card admin-user-card" data-username="<?= e(mb_strtolower($u['username'])) ?>" style="margin-bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
@@ -115,13 +118,13 @@ $pageTitle = $lang === 'en' ? 'Admin' : 'Админ';
                             <?= !empty($u['verified']) ? verifiedBadge() : '' ?>
                             <?= ($u['status'] ?? 'active') === 'banned' ? ' <span style="color:var(--red)">[BAN]</span>' : '' ?>
                             <div style="color: var(--text-muted); font-size: 0.85rem;">
-                                <?= e($u['email'] ?? '') ?> · role: <?= e($u['role'] ?? 'user') ?> · <?= e($u['created_at'] ?? '') ?>
+                                <?= e($u['email'] ?? '') ?> · <?= e(pickLang('role', 'role', 'rol')) ?>: <?= e($u['role'] ?? 'user') ?> · <?= e($u['created_at'] ?? '') ?>
                             </div>
                         </div>
                         <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-                            <a href="api/admin_toggle.php?tab=users&id=<?= (int)$u['id'] ?>&action=verify&redirect=<?= urlencode('/admin.php?tab=users') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem;"><?= !empty($u['verified']) ? '✖ галка' : '✔ галка' ?></a>
-                            <a href="api/admin_toggle.php?tab=users&id=<?= (int)$u['id'] ?>&action=ban&redirect=<?= urlencode('/admin.php?tab=users') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem;"><?= ($u['status'] ?? 'active') === 'banned' ? 'Разбан' : 'Бан' ?></a>
-                            <a href="api/admin_toggle.php?tab=users&id=<?= (int)$u['id'] ?>&action=role&redirect=<?= urlencode('/admin.php?tab=users') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem;">Role: <?= e($u['role'] ?? 'user') ?></a>
+                            <a href="api/admin_toggle.php?tab=users&id=<?= (int)$u['id'] ?>&action=verify&redirect=<?= urlencode('/admin.php?tab=users') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem;"><?= !empty($u['verified']) ? e(pickLang('✖ галка', '✖ галка', '✖ debifează')) : e(pickLang('✔ галка', '✔ галка', '✔ bifează')) ?></a>
+                            <a href="api/admin_toggle.php?tab=users&id=<?= (int)$u['id'] ?>&action=ban&redirect=<?= urlencode('/admin.php?tab=users') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem;"><?= ($u['status'] ?? 'active') === 'banned' ? e(pickLang('Разбан', 'Разбан', 'Deblochează')) : e(pickLang('Бан', 'Бан', 'Blochează')) ?></a>
+                            <a href="api/admin_toggle.php?tab=users&id=<?= (int)$u['id'] ?>&action=role&redirect=<?= urlencode('/admin.php?tab=users') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem;"><?= e(pickLang('Role', 'Role', 'Rol')) ?>: <?= e($u['role'] ?? 'user') ?></a>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -131,8 +134,8 @@ $pageTitle = $lang === 'en' ? 'Admin' : 'Админ';
 
     <?php if ($tab === 'posts'): ?>
         <section class="settings-section">
-            <h2>Посты</h2>
-            <input type="text" id="adminPostSearch" class="sidebar-search-input" placeholder="🔍 Поиск по постам..." style="max-width: 320px;">
+            <h2><?= e(pickLang('Посты', 'Посты', 'Postări')) ?></h2>
+            <input type="text" id="adminPostSearch" class="sidebar-search-input" placeholder="<?= e(pickLang('🔍 Поиск по постам...', '🔍 Поиск по постам...', '🔍 Caută printre postări...')) ?>" style="max-width: 320px;">
             <div style="display: flex; flex-direction: column; gap: 0.75rem;" id="adminPostList">
                 <?php foreach ($posts as $p): ?>
                     <div class="sidebar-card admin-post-card" data-search="<?= e(mb_strtolower(($p['title'] ?? '') . ' ' . ($p['author_name'] ?? ''))) ?>" style="margin-bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
@@ -140,18 +143,18 @@ $pageTitle = $lang === 'en' ? 'Admin' : 'Админ';
                             <a href="post.php?id=<?= (int)$p['id'] ?>"><strong><?= e($p['title'] ?? '') ?></strong></a>
                             <div style="color: var(--text-muted); font-size: 0.85rem;">u/<?= e($p['author_name'] ?? '') ?> · ❤ <?= (int)($p['likes'] ?? 0) ?> · 👁 <?= (int)($p['views'] ?? 0) ?> · <?= e($p['created_at'] ?? '') ?></div>
                         </div>
-                        <a href="api/admin_toggle.php?tab=posts&id=<?= (int)$p['id'] ?>&action=delete_post&redirect=<?= urlencode('/admin.php?tab=posts') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem; color: var(--red);" onclick="return confirm('Удалить пост?')">Удалить</a>
+                        <a href="api/admin_toggle.php?tab=posts&id=<?= (int)$p['id'] ?>&action=delete_post&redirect=<?= urlencode('/admin.php?tab=posts') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem; color: var(--red);" onclick="return confirm('<?= e(pickLang('Удалить пост?', 'Удалить пост?', 'Ștergi postarea?')) ?>')"><?= e(pickLang('Удалить', 'Удалить', 'Șterge')) ?></a>
                     </div>
                 <?php endforeach; ?>
-                <?php if (empty($posts)): ?><p class="empty-state">Постов нет</p><?php endif; ?>
+                <?php if (empty($posts)): ?><p class="empty-state"><?= e(pickLang('Постов нет', 'Постов нет', 'Nu există postări')) ?></p><?php endif; ?>
             </div>
         </section>
     <?php endif; ?>
 
     <?php if ($tab === 'comments'): ?>
         <section class="settings-section">
-            <h2>Комментарии</h2>
-            <input type="text" id="adminCommentSearch" class="sidebar-search-input" placeholder="🔍 Поиск по комментариям..." style="max-width: 320px;">
+            <h2><?= e(pickLang('Комментарии', 'Комментарии', 'Comentarii')) ?></h2>
+            <input type="text" id="adminCommentSearch" class="sidebar-search-input" placeholder="<?= e(pickLang('🔍 Поиск по комментариям...', '🔍 Поиск по комментариям...', '🔍 Caută printre comentarii...')) ?>" style="max-width: 320px;">
             <div style="display: flex; flex-direction: column; gap: 0.75rem;" id="adminCommentList">
                 <?php foreach ($comments as $c): ?>
                     <div class="sidebar-card admin-comment-card" data-search="<?= e(mb_strtolower(($c['content'] ?? '') . ' ' . ($c['author_name'] ?? ''))) ?>" style="margin-bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
@@ -159,25 +162,25 @@ $pageTitle = $lang === 'en' ? 'Admin' : 'Админ';
                             <strong>u/<?= e($c['author_name'] ?? '') ?></strong>
                             <div style="color: var(--text-muted); font-size: 0.85rem;"><?= e(mb_substr($c['content'] ?? '', 0, 80)) ?>…</div>
                         </div>
-                        <a href="api/admin_toggle.php?tab=comments&id=<?= (int)$c['id'] ?>&action=delete_comment&redirect=<?= urlencode('/admin.php?tab=comments') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem; color: var(--red);" onclick="return confirm('Удалить комментарий?')">Удалить</a>
+                        <a href="api/admin_toggle.php?tab=comments&id=<?= (int)$c['id'] ?>&action=delete_comment&redirect=<?= urlencode('/admin.php?tab=comments') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem; color: var(--red);" onclick="return confirm('<?= e(pickLang('Удалить комментарий?', 'Удалить комментарий?', 'Ștergi comentariul?')) ?>')"><?= e(pickLang('Удалить', 'Удалить', 'Șterge')) ?></a>
                     </div>
                 <?php endforeach; ?>
-                <?php if (empty($comments)): ?><p class="empty-state">Комментариев нет</p><?php endif; ?>
+                <?php if (empty($comments)): ?><p class="empty-state"><?= e(pickLang('Комментариев нет', 'Комментариев нет', 'Nu există comentarii')) ?></p><?php endif; ?>
             </div>
         </section>
     <?php endif; ?>
 
     <?php if ($tab === 'subreddits'): ?>
         <section class="settings-section">
-            <h2>Сабреддиты</h2>
+            <h2><?= e(pickLang('Сабреддиты', 'Сабреддиты', 'Subreddit-uri')) ?></h2>
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                 <?php foreach ($subreddits as $s): ?>
                     <div class="sidebar-card" style="margin-bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
                         <div>
                             <strong><?= e($s['emoji'] ?? '') ?> r/<?= e($s['name'] ?? '') ?></strong>
-                            <div style="color: var(--text-muted); font-size: 0.85rem;"><?= (int)($s['subscribers_count'] ?? 0) ?> подписчиков</div>
+                            <div style="color: var(--text-muted); font-size: 0.85rem;"><?= (int)($s['subscribers_count'] ?? 0) ?> <?= e(pickLang('подписчиков', 'подписчиков', ((int)($s['subscribers_count'] ?? 0) === 1 ? 'abonat' : 'abonați'))) ?></div>
                         </div>
-                        <a href="api/admin_toggle.php?tab=subreddits&id=<?= e($s['id']) ?>&action=delete_subreddit&redirect=<?= urlencode('/admin.php?tab=subreddits') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem; color: var(--red);" onclick="return confirm('Удалить сабреддит?')">Удалить</a>
+                        <a href="api/admin_toggle.php?tab=subreddits&id=<?= e($s['id']) ?>&action=delete_subreddit&redirect=<?= urlencode('/admin.php?tab=subreddits') ?>" class="btn-secondary" style="padding: 0.3rem 0.6rem; color: var(--red);" onclick="return confirm('<?= e(pickLang('Удалить сабреддит?', 'Удалить сабреддит?', 'Ștergi subredditul?')) ?>')"><?= e(pickLang('Удалить', 'Удалить', 'Șterge')) ?></a>
                     </div>
                 <?php endforeach; ?>
             </div>

@@ -11,6 +11,7 @@ require_once __DIR__ . '/includes/leveling.php';
 require_once __DIR__ . '/includes/trust.php';
 require_once __DIR__ . '/includes/lang.php';
 require_once __DIR__ . '/includes/achievements.php';
+require_once __DIR__ . '/includes/year_review.php';
 
 $lang = getLang();
 
@@ -82,7 +83,7 @@ $xpTarget = $levelProgress['next_level_xp'] ?? (int)$levelProgress['xp'];
 $xpLabel = number_format((int)$levelProgress['xp']) . ' / ' . number_format((int)$xpTarget);
 
 // Ссылка на отдельную страницу итогов года
-$currentYear = (int)date('Y');
+$currentYear = (int)date('Y') - 1;
 $yearReviewUrl = BASE_URL . 'year_review.php' . ($isOwnProfile ? '' : '?user=' . urlencode((string)$user['username']));
 
 $pageTitle = $user['username'];
@@ -193,6 +194,7 @@ $pageTitle = $user['username'];
 
     </div>
 
+    <?php if (isYearReviewAvailable()): ?>
     <section class="year-review-cta sidebar-card"<?= $profileAccent !== '' ? ' style="--profile-accent: ' . e($profileAccent) . '"' : '' ?>>
         <span class="year-review-cta-icon" aria-hidden="true">🎁</span>
         <div class="year-review-cta-copy">
@@ -201,6 +203,7 @@ $pageTitle = $user['username'];
         </div>
         <a class="btn-primary year-review-cta-btn" href="<?= e($yearReviewUrl) ?>"><?= e(t('yr_open')) ?></a>
     </section>
+    <?php endif; ?>
 
     <?php if (!empty($user['bio'])): ?>
     <section class="profile-bio-card sidebar-card">

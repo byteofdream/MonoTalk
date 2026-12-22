@@ -11,26 +11,38 @@ require_once __DIR__ . '/includes/functions.php';
 
 $lang = getLang();
 $news = readData('news.json');
-$pageTitle = $lang === 'en' ? 'News' : 'Новости';
+$pageTitle = pickLang('Новости', 'News', 'Știri');
 ?>
 <?php include __DIR__ . '/includes/header.php'; ?>
 
 <main class="container news-page">
-    <h1><?= $lang === 'en' ? 'Forum News' : 'Новости форума' ?></h1>
-    <p class="news-intro"><?= $lang === 'en' ? 'Latest updates and announcements about MonoTalk.' : 'Свежие обновления и анонсы MonoTalk.' ?></p>
+    <h1><?= e(pickLang('Новости форума', 'Forum News', 'Știrile forumului')) ?></h1>
+    <p class="news-intro"><?= e(pickLang('Свежие обновления и анонсы MonoTalk.', 'Latest updates and announcements about MonoTalk.', 'Ultimele actualizări și anunțuri despre MonoTalk.')) ?></p>
 
     <div class="news-list">
         <?php foreach (array_reverse($news) as $item): ?>
+            <?php
+            if ($lang === 'ro') {
+                $newsTitle = $item['title_ro'] ?? $item['title_en'] ?? $item['title_ru'] ?? '';
+                $newsContent = $item['content_ro'] ?? $item['content_en'] ?? $item['content_ru'] ?? '';
+            } elseif ($lang === 'en') {
+                $newsTitle = $item['title_en'] ?? $item['title_ru'];
+                $newsContent = $item['content_en'] ?? $item['content_ru'];
+            } else {
+                $newsTitle = $item['title_ru'] ?? '';
+                $newsContent = $item['content_ru'] ?? '';
+            }
+            ?>
             <article class="news-card">
                 <time class="news-date" datetime="<?= e($item['date'] ?? '') ?>"><?= e(date('d.m.Y', strtotime($item['date'] ?? 'now'))) ?></time>
-                <h2><?= e($lang === 'en' ? ($item['title_en'] ?? $item['title_ru']) : ($item['title_ru'] ?? '')) ?></h2>
-                <p><?= nl2br(e($lang === 'en' ? ($item['content_en'] ?? $item['content_ru']) : ($item['content_ru'] ?? ''))) ?></p>
+                <h2><?= e($newsTitle) ?></h2>
+                <p><?= nl2br(e($newsContent)) ?></p>
             </article>
         <?php endforeach; ?>
     </div>
 
     <?php if (empty($news)): ?>
-        <p class="empty-state"><?= $lang === 'en' ? 'No news yet.' : 'Пока нет новостей.' ?></p>
+        <p class="empty-state"><?= e(pickLang('Пока нет новостей.', 'No news yet.', 'Încă nu există știri.')) ?></p>
     <?php endif; ?>
 </main>
 

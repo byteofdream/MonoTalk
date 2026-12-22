@@ -18,15 +18,17 @@ $pageTitle = '500';
 <main class="container error-page">
     <div class="error-card">
         <div class="error-code">500</div>
-        <h1><?= $lang === 'en' ? 'Server error' : 'Ошибка сервера' ?></h1>
+        <h1><?= e(pickLang('Ошибка сервера', 'Server error', 'Eroare de server')) ?></h1>
         <p>
-            <?= $lang === 'en'
-                ? 'Something went wrong on our side. Please try again later.'
-                : 'Что-то пошло не так на нашей стороне. Попробуйте позже.' ?>
+            <?= e(pickLang(
+                'Что-то пошло не так на нашей стороне. Попробуйте позже.',
+                'Something went wrong on our side. Please try again later.',
+                'Ceva nu a funcționat de partea noastră. Încearcă din nou mai târziu.'
+            )) ?>
         </p>
         <div class="error-actions">
             <a href="<?= e(BASE_URL) ?>index.php" class="btn-primary">
-                <?= $lang === 'en' ? 'Go to home' : 'На главную' ?>
+                <?= e(pickLang('На главную', 'Go to home', 'Mergi la pagina principală')) ?>
             </a>
         </div>
     </div>

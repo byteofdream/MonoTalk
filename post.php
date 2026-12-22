@@ -76,7 +76,7 @@ function renderCommentCard(array $comment, ?array $currentUser, string $lang, in
         $html .= '<button class="comment-action-btn reply-btn" data-comment-id="' . $id . '" data-author="' . e($comment['author_name'] ?? '') . '">💬 ' . e(t('comment_reply')) . '</button>';
     }
     if ($isCommentAuthor) {
-        $html .= '<button class="edit-comment-btn" data-comment-id="' . $id . '" title="' . ($lang === 'en' ? 'Edit comment' : 'Редактировать комментарий') . '">✏️</button>';
+        $html .= '<button class="edit-comment-btn" data-comment-id="' . $id . '" title="' . e(pickLang('Редактировать комментарий', 'Edit comment', 'Editează comentariul')) . '">✏️</button>';
     }
     if ($currentUser && !$isCommentAuthor) {
         $html .= '<button class="comment-action-btn report-btn" data-target-type="comment" data-target-id="' . $id . '">🚩 ' . e(t('report_open')) . '</button>';
@@ -122,17 +122,17 @@ function renderCommentCard(array $comment, ?array $currentUser, string $lang, in
                     <?= e(t('post_in')) ?> <a href="<?= e(BASE_URL) ?>index.php?category=<?= e($post['category'] ?? '') ?>">r/<?= e(catName($category, $lang)) ?></a>
                     · <?= e(formatDate($post['created_at'] ?? '')) ?>
                     <?php if ($isPostAuthor): ?>
-                    · <button class="edit-post-btn" data-post-id="<?= $postId ?>" title="Редактировать пост">✏️ Редактировать</button>
+                    · <button class="edit-post-btn" data-post-id="<?= $postId ?>" title="<?= e(pickLang('Редактировать пост', 'Редактировать пост', 'Editează postarea')) ?>">✏️ <?= e(pickLang('Редактировать', 'Редактировать', 'Editează')) ?></button>
                     <?php endif; ?>
                 </div>
                 <?= renderPostContentBlocks((string)($post['content'] ?? ''), (string)($post['image'] ?? ''), BASE_URL) ?>
                 <?php if (!empty($post['poll'])) renderPollWidget($post, (int)($currentUser['id'] ?? 0), $lang); ?>
                 <div class="post-actions-bar">
                     <span class="action-link">💬 <?= count($comments) ?> <?= e(t('post_comments_count')) ?></span>
-                    <button class="action-link copy-link-btn" data-url="<?= e(BASE_URL) ?>post.php?id=<?= $postId ?>">📋 Скопировать ссылку</button>
+                    <button class="action-link copy-link-btn" data-url="<?= e(BASE_URL) ?>post.php?id=<?= $postId ?>">📋 <?= e(pickLang('Скопировать ссылку', 'Скопировать ссылку', 'Copiază linkul')) ?></button>
                     <span class="action-link share-post" data-url="<?= e(BASE_URL) ?>post.php?id=<?= $postId ?>"><?= e(t('post_share')) ?></span>
                     <?php $favSaved = $currentUser && hasUserFavorited($currentUser['id'], $postId); ?>
-                    <button class="action-link fav-btn <?= $favSaved ? 'saved' : '' ?>" data-post-id="<?= $postId ?>" <?= !isLoggedIn() ? 'disabled' : '' ?>><?= $favSaved ? '★' : '☆' ?> <?= $lang === 'en' ? 'Save' : 'Сохранить' ?></button>
+                    <button class="action-link fav-btn <?= $favSaved ? 'saved' : '' ?>" data-post-id="<?= $postId ?>" <?= !isLoggedIn() ? 'disabled' : '' ?>><?= $favSaved ? '★' : '☆' ?> <?= e(pickLang('Сохранить', 'Save', 'Salvează')) ?></button>
                     <span class="action-link">👁 <?= (int)($post['views'] ?? 0) ?></span>
                     <?php if ($currentUser && !$isPostAuthor): ?>
                     <button class="action-link report-btn" data-target-type="post" data-target-id="<?= $postId ?>">🚩 <?= e(t('report_open')) ?></button>
@@ -143,31 +143,31 @@ function renderCommentCard(array $comment, ?array $currentUser, string $lang, in
 
         <section id="comments" class="comments-section-reddit">
             <div class="comments-head">
-                <h2>Комментарии (<?= count($comments) ?>)</h2>
+                <h2><?= e(pickLang('Комментарии', 'Комментарии', 'Comentarii')) ?> (<?= count($comments) ?>)</h2>
                 <select id="commentSort" class="filter-select">
-                    <option value="new"><?= $lang === 'en' ? 'Newest' : 'Сначала новые' ?></option>
-                    <option value="old"><?= $lang === 'en' ? 'Oldest' : 'Сначала старые' ?></option>
-                    <option value="top"><?= $lang === 'en' ? 'Top' : 'По лайкам' ?></option>
+                    <option value="new"><?= e(pickLang('Сначала новые', 'Newest', 'Cele mai noi')) ?></option>
+                    <option value="old"><?= e(pickLang('Сначала старые', 'Oldest', 'Cele mai vechi')) ?></option>
+                    <option value="top"><?= e(pickLang('По лайкам', 'Top', 'Cele mai apreciate')) ?></option>
                 </select>
             </div>
 
             <?php if (isLoggedIn()): ?>
             <form id="commentForm" class="comment-form">
                 <input type="hidden" name="post_id" value="<?= $postId ?>">
-                <textarea name="content" placeholder="Что вы думаете? Напишите комментарий..." class="post-textarea"></textarea>
+                <textarea name="content" placeholder="<?= e(pickLang('Что вы думаете? Напишите комментарий...', 'Что вы думаете? Напишите комментарий...', 'Ce părere ai? Scrie un comentariu...')) ?>" class="post-textarea"></textarea>
                 <div class="form-group">
-                    <label><?= $lang === 'en' ? 'Image (optional)' : 'Картинка (необязательно)' ?></label>
+                    <label><?= e(pickLang('Картинка (необязательно)', 'Image (optional)', 'Imagine (opțional)')) ?></label>
                     <input type="file" name="image" accept="image/*">
                 </div>
                 <div class="comment-form-actions">
                     <label class="checkbox-label">
-                        <input type="checkbox" name="anonymous" value="1"> Анонимно
+                        <input type="checkbox" name="anonymous" value="1"> <?= e(pickLang('Анонимно', 'Анонимно', 'Anonim')) ?>
                     </label>
-                    <button type="submit" class="btn-primary">Комментировать</button>
+                    <button type="submit" class="btn-primary"><?= e(pickLang('Комментировать', 'Комментировать', 'Comentează')) ?></button>
                 </div>
             </form>
             <?php else: ?>
-            <p class="comment-login-prompt"><a href="<?= e(BASE_URL) ?>login.php">Войдите</a>, чтобы оставить комментарий и участвовать в обсуждении.</p>
+            <p class="comment-login-prompt"><a href="<?= e(BASE_URL) ?>login.php"><?= e(pickLang('Войдите', 'Войдите', 'Conectează-te')) ?></a><?= e(pickLang(', чтобы оставить комментарий и участвовать в обсуждении.', ', чтобы оставить комментарий и участвовать в обсуждении.', ' pentru a lăsa un comentariu și a participa la discuție.')) ?></p>
             <?php endif; ?>
 
             <div class="comments-list">
@@ -185,32 +185,32 @@ function renderCommentCard(array $comment, ?array $currentUser, string $lang, in
 <div id="editPostModal" class="modal-overlay" style="display: none;">
     <div class="modal-content">
         <div class="modal-header">
-            <h2>Редактировать пост</h2>
+            <h2><?= e(pickLang('Редактировать пост', 'Редактировать пост', 'Editează postarea')) ?></h2>
             <button class="modal-close" data-close-modal="editPostModal">&times;</button>
         </div>
         <form id="editPostForm" class="post-form">
             <input type="hidden" name="post_id" id="editPostId">
             
             <div class="form-group">
-                <label for="editPostTitle">Заголовок *</label>
-                <input type="text" id="editPostTitle" name="title" required placeholder="Введите заголовок поста">
-                <small>Форматирование: **жирный** и *курсив*.</small>
+                <label for="editPostTitle"><?= e(pickLang('Заголовок *', 'Заголовок *', 'Titlu *')) ?></label>
+                <input type="text" id="editPostTitle" name="title" required placeholder="<?= e(pickLang('Введите заголовок поста', 'Введите заголовок поста', 'Introdu titlul postării')) ?>">
+                <small><?= e(pickLang('Форматирование: **жирный** и *курсив*.', 'Форматирование: **жирный** и *курсив*.', 'Formatare: **îngroșat** și *cursiv*.')) ?></small>
             </div>
             
             <div class="form-group">
-                <label for="editPostContent">Содержание</label>
-                <textarea id="editPostContent" name="content" placeholder="Содержание поста (опционально)"></textarea>
+                <label for="editPostContent"><?= e(pickLang('Содержание', 'Содержание', 'Conținut')) ?></label>
+                <textarea id="editPostContent" name="content" placeholder="<?= e(pickLang('Содержание поста (опционально)', 'Содержание поста (опционально)', 'Conținutul postării (opțional)')) ?>"></textarea>
             </div>
             
             <div class="form-group">
-                <label for="editPostImage">Изображение (опционально)</label>
+                <label for="editPostImage"><?= e(pickLang('Изображение (опционально)', 'Изображение (опционально)', 'Imagine (opțional)')) ?></label>
                 <input type="file" id="editPostImage" name="image" accept="image/*">
-                <small>Максимум 5 МБ. Форматы: JPG, PNG, GIF, WEBP</small>
+                <small><?= e(pickLang('Максимум 5 МБ. Форматы: JPG, PNG, GIF, WEBP', 'Максимум 5 МБ. Форматы: JPG, PNG, GIF, WEBP', 'Maxim 5 MB. Formate: JPG, PNG, GIF, WEBP')) ?></small>
             </div>
             
             <div class="modal-actions">
-                <button type="button" class="btn-secondary" data-close-modal="editPostModal">Отмена</button>
-                <button type="submit" class="btn-primary">Сохранить изменения</button>
+                <button type="button" class="btn-secondary" data-close-modal="editPostModal"><?= e(pickLang('Отмена', 'Отмена', 'Anulează')) ?></button>
+                <button type="submit" class="btn-primary"><?= e(pickLang('Сохранить изменения', 'Сохранить изменения', 'Salvează modificările')) ?></button>
             </div>
         </form>
     </div>
@@ -220,26 +220,26 @@ function renderCommentCard(array $comment, ?array $currentUser, string $lang, in
 <div id="editCommentModal" class="modal-overlay" style="display: none;">
     <div class="modal-content">
         <div class="modal-header">
-            <h2>Редактировать комментарий</h2>
+            <h2><?= e(pickLang('Редактировать комментарий', 'Редактировать комментарий', 'Editează comentariul')) ?></h2>
             <button class="modal-close" data-close-modal="editCommentModal">&times;</button>
         </div>
         <form id="editCommentForm" class="post-form">
             <input type="hidden" name="comment_id" id="editCommentId">
             
             <div class="form-group">
-                <label for="editCommentContent">Комментарий *</label>
-                <textarea id="editCommentContent" name="content" required placeholder="Содержание комментария"></textarea>
+                <label for="editCommentContent"><?= e(pickLang('Комментарий *', 'Комментарий *', 'Comentariu *')) ?></label>
+                <textarea id="editCommentContent" name="content" required placeholder="<?= e(pickLang('Содержание комментария', 'Содержание комментария', 'Conținutul comentariului')) ?>"></textarea>
             </div>
             
             <div class="form-group">
-                <label for="editCommentImage">Изображение (опционально)</label>
+                <label for="editCommentImage"><?= e(pickLang('Изображение (опционально)', 'Изображение (опционально)', 'Imagine (opțional)')) ?></label>
                 <input type="file" id="editCommentImage" name="image" accept="image/*">
-                <small>Максимум 5 МБ. Форматы: JPG, PNG, GIF, WEBP</small>
+                <small><?= e(pickLang('Максимум 5 МБ. Форматы: JPG, PNG, GIF, WEBP', 'Максимум 5 МБ. Форматы: JPG, PNG, GIF, WEBP', 'Maxim 5 MB. Formate: JPG, PNG, GIF, WEBP')) ?></small>
             </div>
             
             <div class="modal-actions">
-                <button type="button" class="btn-secondary" data-close-modal="editCommentModal">Отмена</button>
-                <button type="submit" class="btn-primary">Сохранить изменения</button>
+                <button type="button" class="btn-secondary" data-close-modal="editCommentModal"><?= e(pickLang('Отмена', 'Отмена', 'Anulează')) ?></button>
+                <button type="submit" class="btn-primary"><?= e(pickLang('Сохранить изменения', 'Сохранить изменения', 'Salvează modificările')) ?></button>
             </div>
         </form>
     </div>
@@ -262,7 +262,7 @@ function renderCommentCard(array $comment, ?array $currentUser, string $lang, in
             </div>
 
             <div class="modal-actions">
-                <button type="button" class="btn-secondary" data-close-modal="reportModal"><?= $lang === 'en' ? 'Cancel' : 'Отмена' ?></button>
+                <button type="button" class="btn-secondary" data-close-modal="reportModal"><?= e(pickLang('Отмена', 'Cancel', 'Anulează')) ?></button>
                 <button type="submit" class="btn-primary"><?= e(t('report_submit')) ?></button>
             </div>
         </form>
@@ -282,7 +282,7 @@ document.addEventListener('click', function(e) {
     function copyText(text) {
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(text).then(
-                () => toast('Ссылка скопирована', 'success'),
+                () => toast(<?= jsLang('Ссылка скопирована', 'Ссылка скопирована', 'Link copiat') ?>, 'success'),
                 () => fallbackCopy(text)
             );
         } else {
@@ -298,9 +298,9 @@ document.addEventListener('click', function(e) {
         ta.select();
         try {
             document.execCommand('copy');
-            toast('Ссылка скопирована', 'success');
+            toast(<?= jsLang('Ссылка скопирована', 'Ссылка скопирована', 'Link copiat') ?>, 'success');
         } catch {
-            toast('Не удалось скопировать', 'error');
+            toast(<?= jsLang('Не удалось скопировать', 'Не удалось скопировать', 'Nu s-a putut copia') ?>, 'error');
         }
         ta.remove();
     }

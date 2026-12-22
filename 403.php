@@ -18,15 +18,17 @@ $pageTitle = '403';
 <main class="container error-page">
     <div class="error-card">
         <div class="error-code">403</div>
-        <h1><?= $lang === 'en' ? 'Access denied' : 'Доступ запрещен' ?></h1>
+        <h1><?= e(pickLang('Доступ запрещен', 'Access denied', 'Acces interzis')) ?></h1>
         <p>
-            <?= $lang === 'en'
-                ? 'You do not have permission to access this page.'
-                : 'У вас нет прав для доступа к этой странице.' ?>
+            <?= e(pickLang(
+                'У вас нет прав для доступа к этой странице.',
+                'You do not have permission to access this page.',
+                'Nu ai permisiunea de a accesa această pagină.'
+            )) ?>
         </p>
         <div class="error-actions">
             <a href="<?= e(BASE_URL) ?>index.php" class="btn-primary">
-                <?= $lang === 'en' ? 'Go to home' : 'На главную' ?>
+                <?= e(pickLang('На главную', 'Go to home', 'Mergi la pagina principală')) ?>
             </a>
         </div>
     </div>

@@ -13,6 +13,13 @@ require_once __DIR__ . '/includes/year_review.php';
 
 $lang = getLang();
 
+// The annual review is only available through January 7.
+if (!isYearReviewAvailable()) {
+    http_response_code(404);
+    require __DIR__ . '/404.php';
+    exit;
+}
+
 // Определяем, чьи итоги смотрим
 $requestedUserRaw = $_GET['user'] ?? $_GET['username'] ?? '';
 $requestedUser = is_string($requestedUserRaw) ? trim($requestedUserRaw) : '';
@@ -49,9 +56,10 @@ $reviewYears = getUserYearReviewYears($userId, $user);
 $currentYear = (int)date('Y');
 $yearParam = $_GET['year'] ?? null;
 $yearProvided = is_scalar($yearParam) && (string)$yearParam !== '';
-$selectedYear = $yearProvided ? (int)$yearParam : $currentYear;
+$defaultYear = $currentYear - 1;
+$selectedYear = $yearProvided ? (int)$yearParam : $defaultYear;
 if (!in_array($selectedYear, $reviewYears, true)) {
-    $selectedYear = in_array($currentYear, $reviewYears, true) ? $currentYear : (int)$reviewYears[0];
+    $selectedYear = in_array($defaultYear, $reviewYears, true) ? $defaultYear : (int)$reviewYears[0];
 }
 $review = getUserYearReview($userId, $selectedYear, $user);
 

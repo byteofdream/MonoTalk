@@ -18,18 +18,20 @@ $pageTitle = '404';
 <main class="container error-page">
     <div class="error-card">
         <div class="error-code">404</div>
-        <h1><?= $lang === 'en' ? 'Page not found' : 'Страница не найдена' ?></h1>
+        <h1><?= e(pickLang('Страница не найдена', 'Page not found', 'Pagina nu a fost găsită')) ?></h1>
         <p>
-            <?= $lang === 'en'
-                ? 'The page you are looking for does not exist or was moved.'
-                : 'Страница, которую вы ищете, не существует или была перемещена.' ?>
+            <?= e(pickLang(
+                'Страница, которую вы ищете, не существует или была перемещена.',
+                'The page you are looking for does not exist or was moved.',
+                'Pagina pe care o cauți nu există sau a fost mutată.'
+            )) ?>
         </p>
         <div class="error-actions">
             <a href="<?= e(BASE_URL) ?>index.php" class="btn-primary">
-                <?= $lang === 'en' ? 'Go to home' : 'На главную' ?>
+                <?= e(pickLang('На главную', 'Go to home', 'Mergi la pagina principală')) ?>
             </a>
             <a href="<?= e(BASE_URL) ?>news.php" class="btn-secondary">
-                <?= $lang === 'en' ? 'View news' : 'Смотреть новости' ?>
+                <?= e(pickLang('Смотреть новости', 'View news', 'Vezi știrile')) ?>
             </a>
         </div>
     </div>

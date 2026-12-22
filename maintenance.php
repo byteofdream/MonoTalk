@@ -10,7 +10,6 @@ require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/lang.php';
 
 $lang = getLang();
-$isRu = $lang === 'ru';
 
 // Если режим обслуживания выключен — отправляем на главную
 if (!isMaintenanceEnabled()) {
@@ -21,33 +20,39 @@ if (!isMaintenanceEnabled()) {
 // Verified-пользователи (с галочкой) ходят по сайту свободно и
 // могут открыть /maintenance.php вручную для просмотра.
 
-$pageTitle = $isRu ? 'Техработы' : 'Maintenance';
+$pageTitle = pickLang('Техработы', 'Maintenance', 'Lucrări tehnice');
 ?>
 <?php include __DIR__ . '/includes/header.php'; ?>
 
 <main class="container auth-page">
     <div class="auth-card maintenance-card">
         <div class="maintenance-icon" aria-hidden="true">🔧</div>
-        <h1><?= $isRu ? 'Мы подкручиваем винтики' : 'Tightening some bolts' ?></h1>
+        <h1><?= e(pickLang('Мы подкручиваем винтики', 'Tightening some bolts', 'Strângem câteva șuruburi')) ?></h1>
 
         <p class="maintenance-text">
-            <?= $isRu
-                ? 'Мотор форума заглушен: обновляем ядро, вытираем пыль с кеша и проверяем пару проводков. Уже собираем всё обратно.'
-                : 'The forum engine is off: we\'re updating the core, dusting off the cache and checking a couple of wires. Putting it all back together now.' ?>
+            <?= e(pickLang(
+                'Мотор форума заглушен: обновляем ядро, вытираем пыль с кеша и проверяем пару проводков. Уже собираем всё обратно.',
+                'The forum engine is off: we\'re updating the core, dusting off the cache and checking a couple of wires. Putting it all back together now.',
+                'Motorul forumului este oprit: actualizăm nucleul, ștergem praful de pe cache și verificăm câteva cabluri. Deja punem totul la loc.'
+            )) ?>
         </p>
 
         <div class="maintenance-spinner" aria-hidden="true"></div>
 
         <p class="maintenance-sub">
-            <?= $isRu
-                ? 'Обычно хватает пары минут — как раз выпейте кофе.'
-                : 'Usually just a couple of minutes — perfect time to grab a coffee.' ?>
+            <?= e(pickLang(
+                'Обычно хватает пары минут — как раз выпейте кофе.',
+                'Usually just a couple of minutes — perfect time to grab a coffee.',
+                'De obicei durează doar câteva minute — timp perfect pentru o cafea.'
+            )) ?>
         </p>
 
         <p class="maintenance-hint">
-            <?= $isRu
-                ? 'Спасибо за терпение. И не забудьте нажать CTRL + SHIFT + R.'
-                : 'Thanks for your patience. And don\'t forget to hit CTRL + SHIFT + R.' ?>
+            <?= e(pickLang(
+                'Спасибо за терпение. И не забудьте нажать CTRL + SHIFT + R.',
+                'Thanks for your patience. And don\'t forget to hit CTRL + SHIFT + R.',
+                'Mulțumim pentru răbdare. Și nu uita să apeși CTRL + SHIFT + R.'
+            )) ?>
         </p>
     </div>
 </main>

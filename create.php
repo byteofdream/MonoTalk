@@ -20,7 +20,7 @@ $subreddits = getSubreddits();
     <div class="create-card">
         <h1><?= e(t('create_title')) ?></h1>
         <p class="create-subtitle">
-            <?= $lang === 'en' ? 'Write clearly and follow community rules before publishing.' : 'Пишите по делу и соблюдайте правила сообщества перед публикацией.' ?>
+            <?= e(pickLang('Пишите по делу и соблюдайте правила сообщества перед публикацией.', 'Write clearly and follow community rules before publishing.', 'Scrie clar și respectă regulile comunității înainte de a publica.')) ?>
         </p>
         <form id="createPostForm" class="create-form" enctype="multipart/form-data">
             <div class="form-group">
@@ -36,9 +36,9 @@ $subreddits = getSubreddits();
                     <?php endforeach; ?>
                 </select>
                 <p class="category-help">
-                    <?= $lang === 'en' ? 'Tip: choose a subreddit that best matches your topic.' : 'Совет: выберите сабреддит, который лучше всего подходит к теме поста.' ?>
+                    <?= e(pickLang('Совет: выберите сабреддит, который лучше всего подходит к теме поста.', 'Tip: choose a subreddit that best matches your topic.', 'Sfat: alege Subreddit-ul care se potrivește cel mai bine temei postării.')) ?>
                 </p>
-                <div class="category-quick-list" aria-label="<?= $lang === 'en' ? 'Quick subreddits' : 'Быстрый выбор сабреддитов' ?>">
+                <div class="category-quick-list" aria-label="<?= e(pickLang('Быстрый выбор сабреддитов', 'Quick subreddits', 'Alegere rapidă a Subreddit-urilor')) ?>">
                     <?php foreach ($subreddits as $sub): ?>
                         <button type="button" class="category-quick-btn" data-category="<?= e($sub['id']) ?>">
                             <span><?= e($sub['emoji'] ?? '') ?></span>
@@ -69,44 +69,44 @@ $subreddits = getSubreddits();
             <section class="poll-editor">
                 <label class="checkbox-label poll-enable-row">
                     <input type="checkbox" name="poll_enabled" value="1" data-poll-toggle>
-                    <?= $lang === 'en' ? 'Add a poll to this post' : 'Добавить голосование к публикации' ?>
+                    <?= e(pickLang('Добавить голосование к публикации', 'Add a poll to this post', 'Adaugă un sondaj la această postare')) ?>
                 </label>
                 <div class="poll-editor-fields" data-poll-fields hidden>
                     <div class="form-group">
-                        <label for="poll_title"><?= $lang === 'en' ? 'Poll question' : 'Вопрос голосования' ?> *</label>
+                        <label for="poll_title"><?= e(pickLang('Вопрос голосования', 'Poll question', 'Întrebarea sondajului')) ?> *</label>
                         <input type="text" id="poll_title" name="poll_title" maxlength="180" data-poll-required disabled>
                     </div>
                     <div class="form-group">
-                        <label><?= $lang === 'en' ? 'Answer options' : 'Варианты ответа' ?> (<?= $lang === 'en' ? 'at least 2' : 'минимум 2' ?>)</label>
+                        <label><?= e(pickLang('Варианты ответа', 'Answer options', 'Variante de răspuns')) ?> (<?= e(pickLang('минимум 2', 'at least 2', 'cel puțin 2')) ?>)</label>
                         <div class="poll-option-editor-list" data-poll-option-list>
-                            <input type="text" name="poll_options[]" maxlength="100" placeholder="<?= $lang === 'en' ? 'Option 1' : 'Вариант 1' ?>" data-poll-required disabled>
-                            <input type="text" name="poll_options[]" maxlength="100" placeholder="<?= $lang === 'en' ? 'Option 2' : 'Вариант 2' ?>" data-poll-required disabled>
+                            <input type="text" name="poll_options[]" maxlength="100" placeholder="<?= e(pickLang('Вариант 1', 'Option 1', 'Varianta 1')) ?>" data-poll-required disabled>
+                            <input type="text" name="poll_options[]" maxlength="100" placeholder="<?= e(pickLang('Вариант 2', 'Option 2', 'Varianta 2')) ?>" data-poll-required disabled>
                         </div>
-                        <button type="button" class="btn-secondary poll-add-option" data-poll-add disabled><?= $lang === 'en' ? 'Add option' : 'Добавить вариант' ?></button>
+                        <button type="button" class="btn-secondary poll-add-option" data-poll-add disabled><?= e(pickLang('Добавить вариант', 'Add option', 'Adaugă o variantă')) ?></button>
                     </div>
                     <div class="poll-settings-row">
-                        <label class="checkbox-label"><input type="checkbox" name="poll_allow_multiple" value="1" disabled> <?= $lang === 'en' ? 'Allow multiple choices' : 'Разрешить несколько вариантов' ?></label>
-                        <label class="checkbox-label"><input type="checkbox" name="poll_allow_change" value="1" disabled> <?= $lang === 'en' ? 'Allow changing vote' : 'Разрешить менять голос' ?></label>
+                        <label class="checkbox-label"><input type="checkbox" name="poll_allow_multiple" value="1" disabled> <?= e(pickLang('Разрешить несколько вариантов', 'Allow multiple choices', 'Permite mai multe variante')) ?></label>
+                        <label class="checkbox-label"><input type="checkbox" name="poll_allow_change" value="1" disabled> <?= e(pickLang('Разрешить менять голос', 'Allow changing vote', 'Permite schimbarea votului')) ?></label>
                     </div>
                     <div class="form-group poll-end-field">
-                        <label for="poll_ends_at"><?= $lang === 'en' ? 'Voting end time (optional)' : 'Время окончания (необязательно)' ?></label>
+                        <label for="poll_ends_at"><?= e(pickLang('Время окончания (необязательно)', 'Voting end time (optional)', 'Timpul de încheiere a votării (opțional)')) ?></label>
                         <input type="datetime-local" id="poll_ends_at" name="poll_ends_at" disabled>
                     </div>
                 </div>
             </section>
             <div class="form-group">
-                <label for="post_image"><?= $lang === 'en' ? 'Image (optional)' : 'Картинка (необязательно)' ?></label>
+                <label for="post_image"><?= e(pickLang('Картинка (необязательно)', 'Image (optional)', 'Imagine (opțional)')) ?></label>
                 <input type="file" id="post_image" name="image" accept="image/*">
-                <p class="category-help"><?= $lang === 'en' ? 'PNG, JPG, GIF, WEBP up to 5 MB.' : 'PNG, JPG, GIF, WEBP до 5 МБ.' ?></p>
+                <p class="category-help"><?= e(pickLang('PNG, JPG, GIF, WEBP до 5 МБ.', 'PNG, JPG, GIF, WEBP up to 5 MB.', 'PNG, JPG, GIF, WEBP până la 5 MB.')) ?></p>
             </div>
             <label class="checkbox-label">
                 <input type="checkbox" name="anonymous" value="1"> <?= e(t('create_anonymous')) ?>
             </label>
             <label class="checkbox-label checkbox-rules">
                 <input type="checkbox" name="agree_rules" value="1" required>
-                <?= $lang === 'en' ? 'I agree with the ' : 'Я соглашаюсь с ' ?>
+                <?= e(pickLang('Я соглашаюсь с ', 'I agree with the ', 'Sunt de acord cu ')) ?>
                 <a href="<?= e(BASE_URL) ?>rules.php" target="_blank" rel="noopener noreferrer">
-                    <?= $lang === 'en' ? 'community rules' : 'правилами сообщества' ?>
+                    <?= e(pickLang('правилами сообщества', 'community rules', 'regulile comunității')) ?>
                 </a>
             </label>
             <button type="submit" class="btn-primary"><?= e(t('create_submit')) ?></button>

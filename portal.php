@@ -45,9 +45,14 @@ include __DIR__ . '/includes/header.php';
 
 <main class="container portal-page">
     <header class="portal-heading">
-        <span class="portal-kicker"><?= monoIcon('apps') ?> <?= e(t('portal_kicker')) ?></span>
-        <h1><?= e(t('portal_heading')) ?></h1>
-        <p><?= e(t('portal_intro')) ?></p>
+        <div class="portal-heading-copy">
+            <span class="portal-kicker"><?= monoIcon('apps') ?> <?= e(t('portal_kicker')) ?></span>
+            <h1><?= e(t('portal_heading')) ?></h1>
+            <p><?= e(t('portal_intro')) ?></p>
+        </div>
+        <div class="portal-hero-visual">
+            <img src="<?= e(BASE_URL) ?>assets/images/image.jpeg" alt="<?= e(t('portal_heading')) ?>">
+        </div>
     </header>
 
     <section class="portal-section" aria-labelledby="portal-desktop-title">
