@@ -2,6 +2,7 @@
     'use strict';
 
     function labels() {
+        if (document.documentElement.lang === 'ro') return { votes: 'voturi', voters: 'participan\u021bi', choose: 'Alege mai \u00eent\u00e2i o op\u021biune.' };
         return document.documentElement.lang === 'ru'
             ? { votes: 'голосов', voters: 'участников', choose: 'Выберите вариант ответа.' }
             : { votes: 'votes', voters: 'voters', choose: 'Choose an option first.' };
@@ -282,7 +283,7 @@
             syncSelection(card);
             if (button && data.poll && data.poll.voted) {
                 const lang = document.documentElement.lang === 'ru';
-                button.textContent = lang ? 'Изменить голос' : 'Update vote';
+                button.textContent = lang ? 'Изменить голос' : (document.documentElement.lang === 'ro' ? 'Modific\u0103 votul' : 'Update vote');
             }
         } catch (errorValue) {
             if (error) {

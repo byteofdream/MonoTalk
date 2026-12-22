@@ -9,6 +9,7 @@
     'use strict';
 
     var MIN_CHECK_MS = 780;
+    var isRo = document.documentElement.lang === 'ro';
 
     function wait(ms) {
         return new Promise(function (resolve) {
@@ -67,7 +68,7 @@
             return;
         }
 
-        setState(widget, 'checking', getText(widget, 'Checking', 'Проверка...'));
+        setState(widget, 'checking', getText(widget, 'Checking', isRo ? 'Se verifică...' : 'Проверка...'));
 
         // Держим спиннер минимум MIN_CHECK_MS, чтобы проверка не «мигала».
         var minimum = wait(MIN_CHECK_MS);
@@ -75,12 +76,12 @@
         await minimum;
 
         if (ok) {
-            setState(widget, 'verified', getText(widget, 'Verified', 'Проверка пройдена'));
+            setState(widget, 'verified', getText(widget, 'Verified', isRo ? 'Verificare reușită' : 'Проверка пройдена'));
             widget.dispatchEvent(new CustomEvent('monogate:verified', { bubbles: true }));
             return;
         }
 
-        setState(widget, 'error', getText(widget, 'Error', 'Ошибка проверки'));
+        setState(widget, 'error', getText(widget, 'Error', isRo ? 'Eroare la verificare' : 'Ошибка проверки'));
         widget.dispatchEvent(new CustomEvent('monogate:error', { bubbles: true }));
         setTimeout(function () {
             if (widget.dataset.state === 'error') {

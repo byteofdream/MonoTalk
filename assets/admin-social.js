@@ -10,7 +10,10 @@
             body: JSON.stringify(payload)
         });
         const data = await response.json();
-        if (!response.ok || !data.success) throw new Error(data.error || 'Could not save the topic');
+        if (!response.ok || !data.success) {
+            var fallback = document.documentElement.lang === 'ro' ? 'Nu s-a putut salva subiectul' : 'Could not save the topic';
+            throw new Error(data.error || fallback);
+        }
         return data;
     }
 
@@ -33,7 +36,11 @@
     document.addEventListener('click', async function (event) {
         const button = event.target.closest('[data-delete-daily]');
         if (!button || !form) return;
-        if (!window.confirm(document.documentElement.lang === 'ru' ? 'Удалить запланированную тему?' : 'Remove this scheduled topic?')) return;
+        var lang = document.documentElement.lang;
+        var confirmText = lang === 'ru'
+            ? 'Удалить запланированную тему?'
+            : (lang === 'ro' ? 'Ștergeți subiectul programat?' : 'Remove this scheduled topic?');
+        if (!window.confirm(confirmText)) return;
         button.disabled = true;
         try {
             const result = await send({

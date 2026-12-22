@@ -25,10 +25,11 @@
 
     function getTrustStatus(trust) {
         const value = clampTrust(trust);
+        const isRo = document.documentElement.lang === 'ro';
 
         if (value <= 30) {
             return {
-                label: 'Suspicious',
+                label: isRo ? 'Suspect' : 'Suspicious',
                 color: 'red',
                 icon: '🔴',
                 className: 'trust-badge-danger'
@@ -37,7 +38,7 @@
 
         if (value <= 70) {
             return {
-                label: 'Neutral',
+                label: isRo ? 'Neutru' : 'Neutral',
                 color: 'yellow',
                 icon: '🟡',
                 className: 'trust-badge-warning'
@@ -45,7 +46,7 @@
         }
 
         return {
-            label: 'Trusted',
+            label: isRo ? 'De încredere' : 'Trusted',
             color: 'green',
             icon: '🟢',
             className: 'trust-badge-success'

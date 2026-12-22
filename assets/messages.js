@@ -9,6 +9,7 @@
         const shell = document.getElementById('messagesShell');
         if (!shell) return;
 
+        const isRo = document.documentElement.lang === 'ro';
         const base = (document.body.dataset.baseUrl || '').replace(/\/+$/, '');
         const csrf = document.body.dataset.csrfToken || '';
 
@@ -40,8 +41,8 @@
             }
         }
 
-        function i18n(key, fallback) {
-            return shell.dataset[key] || fallback || '';
+        function i18n(key, fallback, roFallback) {
+            return shell.dataset[key] || (isRo && roFallback ? roFallback : fallback) || '';
         }
 
         function apiUrl(path) {
@@ -57,10 +58,10 @@
             try {
                 data = await res.json();
             } catch (e) {
-                throw new Error(i18n('i18nErrorNetwork', 'Network error'));
+                throw new Error(i18n('i18nErrorNetwork', 'Network error', 'Eroare de rețea'));
             }
             if (!res.ok || !data || data.success === false) {
-                throw new Error((data && data.error) || i18n('i18nErrorNetwork', 'Network error'));
+                throw new Error((data && data.error) || i18n('i18nErrorNetwork', 'Network error', 'Eroare de rețea'));
             }
             return data;
         }
@@ -98,7 +99,7 @@
             const yesterday = new Date(now);
             yesterday.setDate(now.getDate() - 1);
             if (d.toDateString() === yesterday.toDateString()) {
-                return i18n('i18nYesterday', 'Yesterday') + ' ' + hh + ':' + mm;
+                return i18n('i18nYesterday', 'Yesterday', 'Ieri') + ' ' + hh + ':' + mm;
             }
             const dd = pad2(d.getDate());
             const mo = pad2(d.getMonth() + 1);
@@ -147,8 +148,8 @@
             }
             if (headerStatus) {
                 headerStatus.textContent = peer.is_online
-                    ? i18n('i18nOnline', 'Online')
-                    : i18n('i18nOffline', 'Offline');
+                    ? i18n('i18nOnline', 'Online', 'Conectat')
+                    : i18n('i18nOffline', 'Offline', 'Deconectat');
                 headerStatus.classList.toggle('is-online', !!peer.is_online);
             }
             if (headerEl) headerEl.classList.remove('is-hidden');
@@ -164,9 +165,9 @@
             icon.className = 'messages-chat-placeholder-icon';
             icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>';
             const title = document.createElement('h3');
-            title.textContent = i18n('i18nEmptyConvTitle', 'Start the conversation');
+            title.textContent = i18n('i18nEmptyConvTitle', 'Start the conversation', 'Începe conversația');
             const text = document.createElement('p');
-            text.textContent = i18n('i18nEmptyConvText', 'No messages yet.');
+            text.textContent = i18n('i18nEmptyConvText', 'No messages yet.', 'Încă nu există mesaje.');
             placeholder.appendChild(icon);
             placeholder.appendChild(title);
             placeholder.appendChild(text);
@@ -287,7 +288,7 @@
                 const badge = document.createElement('span');
                 badge.className = 'verified-badge';
                 badge.textContent = '✔';
-                badge.title = 'Verified';
+                badge.title = isRo ? 'Verificat' : 'Verified';
                 name.appendChild(document.createTextNode(' '));
                 name.appendChild(badge);
             }
@@ -306,10 +307,10 @@
             const preview = document.createElement('span');
             preview.className = 'conversation-preview';
             if (last) {
-                const prefix = last.is_mine ? (i18n('i18nYou', 'You') + ': ') : '';
+                const prefix = last.is_mine ? (i18n('i18nYou', 'You', 'Tu') + ': ') : '';
                 preview.textContent = prefix + String(last.content || '').replace(/\s+/g, ' ');
             } else {
-                preview.textContent = i18n('i18nEmptyConvTitle', 'Start the conversation');
+                preview.textContent = i18n('i18nEmptyConvTitle', 'Start the conversation', 'Începe conversația');
             }
 
             bottom.appendChild(preview);
@@ -319,7 +320,7 @@
                 const unread = document.createElement('span');
                 unread.className = 'conversation-unread';
                 unread.textContent = unreadCount > 99 ? '99+' : String(unreadCount);
-                unread.title = i18n('i18nUnreadCount', '%d unread').replace('%d', String(unreadCount));
+                unread.title = i18n('i18nUnreadCount', '%d unread', '%d necitite').replace('%d', String(unreadCount));
                 bottom.appendChild(unread);
             }
 
@@ -344,7 +345,7 @@
                 icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>';
 
                 const title = document.createElement('h3');
-                title.textContent = i18n('i18nEmptyTitle', 'No conversations yet');
+                title.textContent = i18n('i18nEmptyTitle', 'No conversations yet', 'Încă nu există conversații');
 
                 const text = document.createElement('p');
                 text.textContent = i18n('i18nEmptyText', '');
@@ -352,7 +353,7 @@
                 const link = document.createElement('a');
                 link.className = 'btn-secondary messages-find-btn';
                 link.href = base + '/search.php?type=users';
-                link.textContent = i18n('i18nFindUsers', 'Find users');
+                link.textContent = i18n('i18nFindUsers', 'Find users', 'Găsește utilizatori');
 
                 empty.appendChild(icon);
                 empty.appendChild(title);
@@ -401,7 +402,7 @@
                 scrollToBottom(false);
                 refreshConversations();
             } catch (e) {
-                notify(e.message || i18n('i18nErrorLoad', 'Failed to load messages'), 'error');
+                notify(e.message || i18n('i18nErrorLoad', 'Failed to load messages', 'Nu s-au putut încărca mesajele'), 'error');
             }
         }
 
@@ -425,7 +426,7 @@
                     if (added > 0) {
                         refreshConversations();
                         if (hasIncoming) {
-                            const template = i18n('i18nNewToast', 'New message from u/%s');
+                            const template = i18n('i18nNewToast', 'New message from u/%s', 'Mesaj nou de la u/%s');
                             const username = (data.peer && data.peer.username) || '';
                             notify(template.replace('%s', username), 'info');
                         }
@@ -447,7 +448,7 @@
         async function sendMessage() {
             const content = textarea.value.trim();
             if (!content) {
-                notify(i18n('i18nErrorEmpty', 'Enter a message'), 'error');
+                notify(i18n('i18nErrorEmpty', 'Enter a message', 'Introdu un mesaj'), 'error');
                 return;
             }
             if (!activeConversationId && !peerId) return;
@@ -490,7 +491,7 @@
             } catch (e) {
                 textarea.value = draft;
                 autoResize();
-                notify(e.message || i18n('i18nErrorSend', 'Failed to send the message'), 'error');
+                notify(e.message || i18n('i18nErrorSend', 'Failed to send the message', 'Nu s-a putut trimite mesajul'), 'error');
             } finally {
                 sendBtn.disabled = false;
                 composer.classList.remove('is-sending');

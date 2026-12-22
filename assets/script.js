@@ -28,15 +28,16 @@ document.addEventListener('DOMContentLoaded', function() {
 // Базовый URL из data-атрибута или текущий путь
 const baseUrl = (document.body?.dataset?.baseUrl || '').replace(/\/+$/, '');
 const currentUserId = Number(document.body?.dataset?.currentUserId || 0);
+const isRoLocale = document.documentElement.lang === 'ro';
 const statusI18n = {
     online: document.body?.dataset?.statusOnline || '🟢 Online',
-    recent: document.body?.dataset?.statusRecent || '⚫ Seen recently',
-    minutes: document.body?.dataset?.statusMinutesTemplate || '⚫ Seen %d min ago',
-    hours: document.body?.dataset?.statusHoursTemplate || '⚫ Seen %d hr ago',
-    days: document.body?.dataset?.statusDaysTemplate || '⚫ Seen %d day(s) ago',
-    weeks: document.body?.dataset?.statusWeeksTemplate || '⚫ Seen %d week(s) ago',
-    months: document.body?.dataset?.statusMonthsTemplate || '⚫ Seen %d month(s) ago',
-    years: document.body?.dataset?.statusYearsTemplate || '⚫ Seen %d year(s) ago'
+    recent: document.body?.dataset?.statusRecent || (isRoLocale ? '⚫ Văzut recent' : '⚫ Seen recently'),
+    minutes: document.body?.dataset?.statusMinutesTemplate || (isRoLocale ? '⚫ Văzut acum %d min' : '⚫ Seen %d min ago'),
+    hours: document.body?.dataset?.statusHoursTemplate || (isRoLocale ? '⚫ Văzut acum %d ore' : '⚫ Seen %d hr ago'),
+    days: document.body?.dataset?.statusDaysTemplate || (isRoLocale ? '⚫ Văzut acum %d zile' : '⚫ Seen %d day(s) ago'),
+    weeks: document.body?.dataset?.statusWeeksTemplate || (isRoLocale ? '⚫ Văzut acum %d săptămâni' : '⚫ Seen %d week(s) ago'),
+    months: document.body?.dataset?.statusMonthsTemplate || (isRoLocale ? '⚫ Văzut acum %d luni' : '⚫ Seen %d month(s) ago'),
+    years: document.body?.dataset?.statusYearsTemplate || (isRoLocale ? '⚫ Văzut acum %d ani' : '⚫ Seen %d year(s) ago')
 };
 
 function apiUrl(path) {
@@ -90,8 +91,8 @@ document.addEventListener('click', async function(e) {
         const json = await res.json();
         if (json.success) {
             btn.classList.toggle('saved', json.saved);
-            btn.innerHTML = (json.saved ? '★' : '☆') + ' ' + (document.documentElement.lang === 'en' ? 'Save' : 'Сохранить');
-            toast(json.saved ? 'Добавлено в избранное' : 'Удалено из избранного', 'success');
+            btn.innerHTML = (json.saved ? '★' : '☆') + ' ' + (isRoLocale ? 'Salveaz\u0103' : (document.documentElement.lang === 'en' ? 'Save' : 'Сохранить'));
+            toast(isRoLocale ? (json.saved ? '\u0041d\u0103ugat la favorite' : 'Eliminat din favorite') : (json.saved ? 'Добавлено в избранное' : 'Удалено из избранного'), 'success');
         } else {
             toast(json.error || 'Ошибка', 'error');
         }
@@ -365,7 +366,7 @@ function initLoginForm() {
         const gate = form.querySelector('[data-monogate]');
         if (gate && !(window.MonoGate && window.MonoGate.isVerified(gate))) {
             window.MonoGate?.prompt?.(gate);
-            toast(document.documentElement.lang === 'en' ? 'Please verify that you are human' : 'Подтвердите, что вы не робот', 'error');
+            toast(isRoLocale ? 'Confirma\u021bi c\u0103 sunte\u021bi o persoan\u0103' : (gate.dataset.textIdle || 'Please verify that you are human'), 'error');
             return;
         }
         const btn = form.querySelector('button[type="submit"]');
@@ -411,7 +412,7 @@ function initRegisterForm() {
         const gate = form.querySelector('[data-monogate]');
         if (gate && !(window.MonoGate && window.MonoGate.isVerified(gate))) {
             window.MonoGate?.prompt?.(gate);
-            toast(document.documentElement.lang === 'en' ? 'Please verify that you are human' : 'Подтвердите, что вы не робот', 'error');
+            toast(isRoLocale ? 'Confirma\u021bi c\u0103 sunte\u021bi o persoan\u0103' : (gate.dataset.textIdle || 'Please verify that you are human'), 'error');
             return;
         }
         const btn = form.querySelector('button[type="submit"]');

@@ -3399,6 +3399,10 @@ main,
 .mt-sidebar-empty-link { color: var(--text); font-size: .8rem; font-weight: 600; }
 .mt-sidebar-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 21px; height: 21px; margin-left: auto; padding: 0 .35rem; border-radius: 999px; background: var(--red); color: #fff; font-size: .7rem; font-weight: 700; }
 .mt-sidebar-footer { margin-top: auto; padding: .8rem .35rem 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: .75rem; }
+.mt-sidebar-legal { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; margin-top: .35rem; font-size: .72rem; }
+.mt-sidebar-legal a { color: var(--text-muted); text-decoration: none; transition: color var(--transition); }
+.mt-sidebar-legal a + a::before { content: "·"; display: inline-block; margin: 0 .48rem 0 .28rem; color: var(--border); }
+.mt-sidebar-legal a:hover, .mt-sidebar-legal a:focus-visible { color: var(--text); text-decoration: underline; }
 
 /* Application portal */
 .portal-page { max-width: 1000px; width: 100%; }
@@ -7259,4 +7263,663 @@ main,
     40% { transform: translateX(5px); }
     60% { transform: translateX(-3px); }
     80% { transform: translateX(3px); }
+}
+
+.lang-flag { display: inline-flex; flex: 0 0 1.2em; align-items: center; justify-content: center; font-size: 1rem; line-height: 1; }
+
+.lang-dropdown a { display: flex; align-items: center; gap: .55rem; }
+
+/* Sidebar legal links: tidy tiles that wrap without leaving a stray separator. */
+.mt-sidebar-footer {
+    padding: .9rem .4rem .2rem;
+    font-size: .72rem;
+    line-height: 1.5;
+}
+
+.mt-sidebar-footer > span {
+    display: block;
+    margin-bottom: .65rem;
+    overflow-wrap: anywhere;
+}
+
+.mt-sidebar-legal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .4rem;
+    margin-top: 0;
+}
+
+.mt-sidebar-legal a {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    padding: .35rem .55rem;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: .7rem;
+    line-height: 1.3;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color var(--transition), border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.mt-sidebar-legal a + a::before {
+    content: none;
+}
+
+.mt-sidebar-legal a:hover,
+.mt-sidebar-legal a:focus-visible {
+    border-color: var(--text-muted);
+    background: var(--card-bg);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.mt-sidebar-legal a:active {
+    transform: scale(.98);
+}
+
+/* Portal hero and cards */
+.portal-page {
+    width: min(100%, 1180px);
+    max-width: 1180px;
+    padding-top: clamp(1.3rem, 4vw, 3.2rem);
+}
+
+.portal-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    margin: 0 0 clamp(2rem, 5vw, 3.5rem);
+}
+
+.portal-heading-copy { position: relative; z-index: 1; }
+.portal-heading h1 {
+    max-width: 13ch;
+    margin: .7rem 0 .8rem;
+    font-size: clamp(2.25rem, 5.2vw, 3.65rem);
+    line-height: 1.06;
+    letter-spacing: -.055em;
+}
+.portal-heading > .portal-heading-copy > p {
+    max-width: 56ch;
+    font-size: clamp(.98rem, 1.5vw, 1.1rem);
+    line-height: 1.75;
+}
+.portal-hero-visual {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    aspect-ratio: 1.42;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: var(--shadow-hover);
+}
+.portal-hero-visual img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.portal-section { margin-bottom: 2.4rem; }
+.portal-card { border-radius: 22px; transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition); }
+.portal-card--desktop {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    padding: clamp(1.35rem, 4vw, 2.4rem);
+}
+.portal-card--desktop:hover,
+.portal-card--mobile:hover {
+    border-color: color-mix(in srgb, var(--text-muted) 45%, var(--border));
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+.portal-card-icon { width: 68px; height: 68px; border-radius: 20px; }
+.portal-card h2,
+.portal-card h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.025em; }
+.portal-description { max-width: 72ch; font-size: .94rem; line-height: 1.75; }
+.portal-features { gap: .6rem 1.35rem; margin: 1.25rem 0; font-size: .82rem; }
+.portal-card-bottom { margin-top: 1.3rem; padding-top: 1.1rem; }
+.portal-download { min-height: 44px; padding: .7rem 1.15rem; border-radius: 12px; }
+.portal-note { line-height: 1.6; }
+.portal-section-heading { margin-bottom: 1rem; }
+.portal-section-heading h2 { font-size: 1.45rem; letter-spacing: -.035em; }
+.portal-mobile-grid { gap: 1.15rem; }
+.portal-card--mobile { min-height: 260px; padding: 1.5rem; }
+
+@media (max-width: 760px) {
+    .portal-heading { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+    .portal-heading h1 { max-width: 15ch; }
+    .portal-hero-visual {
+        width: min(100%, 540px);
+        margin-inline: auto;
+        aspect-ratio: 1.5;
+        border-radius: 18px;
+    }
+}
+
+@media (max-width: 640px) {
+    .portal-card--desktop { grid-template-columns: 1fr; gap: 1rem; }
+    .portal-card--desktop > .portal-card-icon { width: 54px; height: 54px; border-radius: 16px; }
+    .portal-card-title-row { align-items: flex-start; }
+    .portal-card-bottom { align-items: stretch; flex-direction: column; }
+    .portal-download { justify-content: center; width: 100%; }
+    .portal-mobile-grid { grid-template-columns: 1fr; }
+    .portal-card--mobile { min-height: 0; }
+}
+
+/* Profile page polish: keep the existing MonoTalk palette and theme tokens. */
+.profile-page {
+    --profile-card-pad: clamp(1.05rem, 3vw, 1.7rem);
+    width: min(100%, 1200px);
+    max-width: 1200px;
+    padding-bottom: 2rem;
+}
+
+.profile-page .profile-card {
+    position: relative;
+    overflow: hidden;
+    padding: var(--profile-card-pad);
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+}
+
+.profile-page .profile-banner {
+    height: clamp(145px, 22vw, 205px);
+    margin: calc(0px - var(--profile-card-pad)) calc(0px - var(--profile-card-pad)) 1.45rem;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background-color: color-mix(in srgb, var(--profile-accent, var(--border)) 18%, var(--card-bg));
+}
+
+.profile-page .profile-header {
+    align-items: center;
+    gap: 1.35rem;
+    margin-bottom: 0;
+}
+
+.profile-page .profile-avatar,
+.profile-page .profile-avatar-placeholder {
+    flex: 0 0 auto;
+    width: 104px;
+    height: 104px;
+    border: 4px solid var(--card-bg);
+    box-shadow: 0 0 0 1px var(--border), 0 8px 22px rgba(0, 0, 0, .12);
+}
+
+.profile-page .profile-avatar-placeholder {
+    background: var(--profile-accent, var(--accent));
+}
+
+.profile-page .profile-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.profile-page .profile-title-row h1 {
+    font-size: clamp(1.45rem, 3vw, 1.85rem);
+    line-height: 1.2;
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+}
+
+.profile-page .profile-date {
+    margin: .35rem 0 0;
+    font-size: .82rem;
+}
+
+.profile-page .profile-meta {
+    gap: .5rem .65rem;
+    margin-top: .75rem;
+}
+
+.profile-page .profile-status-line,
+.profile-page .profile-trust-line {
+    margin-top: .75rem;
+}
+
+.profile-page .profile-badge {
+    display: inline-flex;
+    margin-top: .8rem;
+    padding: .35rem .65rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: .76rem;
+    font-weight: 650;
+}
+
+.profile-page .level-card {
+    margin-top: 1.4rem;
+    padding: 1rem 1.1rem;
+    border-radius: 16px;
+    background: var(--bg);
+}
+
+.profile-page .sidebar-card,
+.profile-page .ach-section,
+.profile-page .user-posts {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+}
+
+.profile-page .profile-bio-card,
+.profile-page .profile-links-panel,
+.profile-page .ach-section,
+.profile-page .user-posts {
+    margin-bottom: 1.2rem;
+}
+
+.profile-page .profile-bio-card h2,
+.profile-page .profile-links-panel h2,
+.profile-page .user-posts h2,
+.profile-page .ach-head h2 {
+    font-size: 1.08rem;
+    letter-spacing: -.02em;
+}
+
+.profile-page .profile-bio-panel {
+    max-width: 68ch;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.profile-page .profile-link-chip {
+    background: var(--bg);
+}
+
+.profile-page .profile-link-chip:hover {
+    border-color: var(--text-muted);
+    background: var(--card-bg);
+}
+
+.profile-page .year-review-cta {
+    border-radius: 18px;
+}
+
+.profile-page .user-posts {
+    padding: 1.3rem;
+}
+
+.profile-page .user-posts h2 {
+    margin: 0 0 1rem;
+}
+
+.profile-page .post-card-mini {
+    border-radius: 14px;
+    background: var(--bg);
+}
+
+.profile-page .post-card-mini:last-child {
+    margin-bottom: 0;
+}
+
+.profile-page .post-card-mini:hover {
+    border-color: var(--text-muted);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .profile-page .profile-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .profile-page .profile-info {
+        width: 100%;
+    }
+
+    .profile-page .profile-meta,
+    .profile-page .profile-trust-line {
+        justify-content: center;
+    }
+
+    .profile-page .profile-status-line {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: .45rem;
+    }
+
+    .profile-page .profile-title-row {
+        justify-content: center;
+    }
+
+    .profile-page .profile-avatar,
+    .profile-page .profile-avatar-placeholder {
+        width: 92px;
+        height: 92px;
+    }
+
+    .profile-page .user-posts {
+        padding: 1rem;
+    }
+}
+
+/* Final mobile pass: these overrides only apply below tablet width. */
+@media (max-width: 768px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    .navbar {
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+        padding: .7rem clamp(.7rem, 3vw, 1rem);
+        gap: .65rem;
+    }
+
+    .nav-brand {
+        width: 100%;
+        min-width: 0;
+        gap: .6rem;
+    }
+
+    .navbar .nav-brand .logo {
+        width: auto;
+        min-width: 0;
+        flex: 1;
+        justify-content: flex-start;
+        overflow: hidden;
+    }
+
+    .navbar .logo-text {
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    .nav-search,
+    .nav-links,
+    .nav-links > *,
+    .lang-switcher,
+    .dropdown {
+        min-width: 0;
+    }
+
+    .nav-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .5rem;
+    }
+
+    .nav-links > a,
+    .lang-btn,
+    .dropdown-btn {
+        min-height: 44px;
+        padding-inline: .55rem;
+        overflow-wrap: anywhere;
+    }
+
+    .container,
+    .main-layout {
+        width: 100%;
+        min-width: 0;
+        padding-inline: clamp(.75rem, 3vw, 1.1rem);
+    }
+
+    .main-layout {
+        flex-direction: column;
+        gap: .9rem;
+    }
+
+    .content-area,
+    .posts-feed,
+    .post-content-area,
+    .sidebar,
+    .sidebar-card,
+    .post-card-reddit,
+    .post-full-reddit,
+    .comment-card-reddit,
+    .create-card,
+    .auth-card,
+    .settings-content,
+    .news-card,
+    .rules-section,
+    .year-result,
+    .messages-shell {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .post-card-reddit {
+        align-items: stretch;
+        border-radius: 15px;
+    }
+
+    .post-vote-side {
+        flex: 0 0 38px;
+        width: 38px;
+        margin: .7rem 0 .7rem .55rem;
+    }
+
+    .post-full-reddit .post-vote-vertical {
+        flex: 0 0 auto;
+        width: 100%;
+        margin: 0;
+    }
+
+    .post-body {
+        padding: .75rem .8rem;
+    }
+
+    .post-card-reddit .post-title,
+    .post-full-reddit .post-title,
+    .comment-content,
+    .post-content,
+    .post-excerpt {
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    .post-full-body,
+    .comment-body {
+        min-width: 0;
+        padding: .9rem;
+    }
+
+    .post-actions-bar,
+    .post-stats-dl,
+    .comment-form-actions,
+    .post-meta-line,
+    .post-full-actions,
+    .admin-social-actions {
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+
+    .post-image-preview-wrap,
+    .post-full-image-wrap,
+    .comment-image-wrap,
+    .post-full-image,
+    .comment-image,
+    video,
+    iframe {
+        max-width: 100%;
+    }
+
+    .post-image-preview,
+    .post-full-image,
+    .comment-image {
+        height: auto;
+        object-fit: contain;
+    }
+
+    .settings-tabs,
+    .search-tabs,
+    .sort-tabs,
+    .format-toolbar,
+    .year-years {
+        max-width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .settings-tab,
+    .search-tab,
+    .sort-tab,
+    .year-chip {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .form-group input:not([type="checkbox"]):not([type="radio"]),
+    .form-group select,
+    .form-group textarea,
+    .comment-form textarea,
+    .create-form textarea,
+    .search-input,
+    .poll-option-editor-list input,
+    .message-composer textarea {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .form-group input[type="file"] {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .form-row,
+    .admin-social-grid,
+    .profile-links-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .table-wrap,
+    .table-responsive,
+    .admin-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        max-width: 100%;
+    }
+
+    pre,
+    code {
+        overflow-wrap: anywhere;
+    }
+
+    pre {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .modal-overlay {
+        padding: .65rem;
+    }
+
+    .modal-content {
+        width: min(100%, 680px);
+        max-width: 100%;
+        max-height: calc(100dvh - 1.3rem);
+        margin: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .mt-sidebar {
+        width: min(340px, calc(100vw - 24px));
+        max-width: calc(100vw - 24px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .mt-sidebar-footer {
+        padding-bottom: max(.6rem, env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer {
+        padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    }
+}
+
+@media (max-width: 420px) {
+    .container,
+    .main-layout {
+        padding-inline: .65rem;
+    }
+
+    .navbar {
+        padding-inline: .6rem;
+    }
+
+    .nav-links > a {
+        gap: .3rem;
+        font-size: .8rem;
+    }
+
+    .nav-links > a .nav-icon {
+        flex: 0 0 auto;
+    }
+
+    .post-vote-side {
+        flex-basis: 34px;
+        width: 34px;
+        margin-left: .4rem;
+    }
+
+    .post-full-reddit .post-vote-vertical {
+        flex-basis: auto;
+        width: 100%;
+        margin: 0;
+    }
+
+    .post-body {
+        padding-inline: .65rem;
+    }
+
+    .post-meta-line {
+        font-size: .72rem;
+    }
+
+    .post-actions-bar > *,
+    .comment-form-actions > .btn-primary,
+    .comment-form-actions > .btn-secondary {
+        min-height: 42px;
+    }
+
+    .poll-card,
+    .poll-editor,
+    .daily-topic-card,
+    .weekly-stat-card,
+    .weekly-highlight,
+    .admin-social-item {
+        padding: .8rem;
+    }
+
+    .weekly-stat-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .news-card,
+    .rules-section,
+    .settings-content,
+    .create-card,
+    .auth-card {
+        padding: 1rem;
+    }
+
+    .profile-page .profile-card {
+        padding: 1rem;
+    }
+
+    .year-gift {
+        padding: 1.5rem 1rem;
+    }
 }
